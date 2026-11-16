@@ -111,6 +111,12 @@ namespace Assets.Scripts.Simulation.Machines
         /// @details Read by ObservationBuilder's machine table.
         public float RemainingProcessingTime => IsIdle ? 0f : Mathf.Max(remainingTime, 0f);
 
+        /// @brief Twin state snapshot (Logging.TwinStateExport, "-twinsync"; read-only): the raw float32 countdown, the
+        /// value it started from, and whether the almost-done flag has fired for the current job.
+        public float RemainingTimeRaw => remainingTime;
+        public float TotalDuration => totalDuration;
+        public bool AlmostDoneFired => almostDoneFired;
+
         /// @brief True when this machine can accept new work.
         ///
         /// @details Use this property to filter routing candidates and dispatch decisions

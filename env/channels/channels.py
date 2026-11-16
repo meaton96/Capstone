@@ -165,6 +165,32 @@ class DecisionViewChannel(SideChannel):
         return raw
 
 
+class TwinSyncChannel(SideChannel):
+    """
+    Unity -> Python: twin state snapshots (des_state/1 JSON) at the re-plan boundaries (2026-11-16, twin-sync-poc;
+    players launched with -twinsync <seconds>; C# Channels.TwinSyncChannel, Logging.TwinStateExport). Unity queues one
+    message per boundary tick; ML-Agents delivers queued messages with the next step, so after reset()/step() returns a
+    decision, take_all() holds every snapshot taken since the previous one (several when boundaries passed without a
+    decision), in order. Snapshots are kept as JSON text and parsed by the caller.
+    """
+
+    CHANNEL_ID = uuid.UUID("7b3e9f21-5c4d-4e8a-b1f6-2d9c0a7e4b53")
+
+    def __init__(self):
+        super().__init__(self.CHANNEL_ID)
+        self._pending = []
+        self.received = 0
+
+    def on_message_received(self, msg: IncomingMessage):
+        self._pending.append(msg.read_string())
+        self.received += 1
+
+    def take_all(self) -> list:
+        """Every snapshot's JSON text received since the last call, oldest first."""
+        out, self._pending = self._pending, []
+        return out
+
+
 class EpisodeTelemetryChannel(SideChannel):
     """
     Receives per-episode telemetry JSON from Unity at episode end.

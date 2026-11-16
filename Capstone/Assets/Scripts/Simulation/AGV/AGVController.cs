@@ -166,6 +166,38 @@ namespace Assets.Scripts.Simulation.AGV
         /// </summary>
         public float LastTripDuration { get; private set; }
 
+        /// @brief What a twin state snapshot needs beyond the public state (Logging.TwinStateExport, "-twinsync";
+        /// 2026-11-16). Read-only copy of private fields.
+        public sealed class SyncState
+        {
+            public int SourceMachineId, TargetMachineId;
+            public Vector3 DropoffPos;
+            public List<int> RemainingRoute;
+            public bool WaitingForZone, AtPickupDock, AtDropoffDock, Broken;
+            public float PickupTimer, DropoffTimer;
+            public double SnapPenaltyRemaining;
+        }
+
+        public SyncState GetSyncState()
+        {
+            var route = new List<int>();
+            for (int i = routeIndex; i < currentRoute.Count; i++) route.Add(currentRoute[i]);
+            return new SyncState
+            {
+                SourceMachineId = sourceMachine != null ? sourceMachine.MachineId : -1,
+                TargetMachineId = targetMachine != null ? targetMachine.MachineId : -1,
+                DropoffPos = targetDropoffPos,
+                RemainingRoute = route,
+                WaitingForZone = waitingForZone,
+                AtPickupDock = atPickupDock,
+                AtDropoffDock = atDropoffDock,
+                Broken = _broken,
+                PickupTimer = pickupTimer,
+                DropoffTimer = dropoffTimer,
+                SnapPenaltyRemaining = _snapPenaltyRemaining,
+            };
+        }
+
         /// @brief Resets all completion flags and delivery metadata.
         public void ClearFlags()
         {

@@ -76,7 +76,7 @@ namespace Assets.Scripts.Simulation.Logging
             }
         }
 
-        private static object BuildFloor(FJSSPConfig config, FactoryLayoutManager layout, TrafficZoneManager traffic,
+        internal static object BuildFloor(FJSSPConfig config, FactoryLayoutManager layout, TrafficZoneManager traffic,
                                          AGVPool pool, int preDispatchLeadTime)
         {
             AGVKinematics k = pool.AllAGVs.Count > 0 ? pool.AllAGVs[0].Kinematics : default;
@@ -192,7 +192,7 @@ namespace Assets.Scripts.Simulation.Logging
             };
         }
 
-        private static object BuildJobs(FJSSPConfig config, IEnumerable<FJSSPJobDefinition> jobs, int episodeSeed)
+        internal static object BuildJobs(FJSSPConfig config, IEnumerable<FJSSPJobDefinition> jobs, int episodeSeed)
         {
             return new
             {

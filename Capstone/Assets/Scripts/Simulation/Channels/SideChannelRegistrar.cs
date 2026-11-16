@@ -10,6 +10,7 @@ namespace Assets.Scripts.Simulation.Channels
         private EpisodeTelemetryChannel _telemetryChannel;
         private EpisodeSeedChannel _seedChannel;
         private DecisionViewChannel _viewChannel;   // Python rule mode only (-pyrules)
+        private TwinSyncChannel _syncChannel;       // twin state snapshots only (-twinsync)
 
         private void Awake()
         {
@@ -26,6 +27,12 @@ namespace Assets.Scripts.Simulation.Channels
                 _viewChannel = new DecisionViewChannel();
                 SideChannelManager.RegisterSideChannel(_viewChannel);
             }
+
+            if (Logging.TwinStateExport.Enabled)
+            {
+                _syncChannel = new TwinSyncChannel();
+                SideChannelManager.RegisterSideChannel(_syncChannel);
+            }
         }
 
         private void OnDestroy()
@@ -34,6 +41,7 @@ namespace Assets.Scripts.Simulation.Channels
             SideChannelManager.UnregisterSideChannel(_telemetryChannel);
             SideChannelManager.UnregisterSideChannel(_seedChannel);
             if (_viewChannel != null) SideChannelManager.UnregisterSideChannel(_viewChannel);
+            if (_syncChannel != null) SideChannelManager.UnregisterSideChannel(_syncChannel);
         }
     }
 }

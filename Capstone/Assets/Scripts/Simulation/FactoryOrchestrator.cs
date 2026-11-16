@@ -418,6 +418,13 @@ namespace Assets.Scripts.Simulation
         /// </summary>
         private double _warmupEndSimTime;
 
+        // ── Twin state snapshots ("-twinsync <seconds>", Logging.TwinStateExport; 2026-11-16) ──────────
+        /// <summary>Tick of the next re-plan boundary snapshot; -1 = none (flag off or all taken).</summary>
+        private long _nextSyncTick = -1;
+        private int _syncIndex;
+        private int _syncCount;
+        private FJSSPJobDefinition[] _syncJobDefs;
+
         /// <summary>
         /// True while SimTime is still inside the warm-up window. Decisions in this window are
         /// resolved by <see cref="DrainHeuristicDecisions"/> exactly like BaselineDrainMode --
@@ -881,6 +888,7 @@ namespace Assets.Scripts.Simulation
             _simTime = 0.0;
             _warmupEndSimTime = currentConfig.Stochastic?.WarmupSeconds ?? 0.0;
             _warmupActive = _warmupEndSimTime > 0.0;
+            ArmTwinSync(jobDefs);
             if (_warmupActive)
                 SimLogger.Low($"[Orchestrator] Warm-up armed: {_warmupEndSimTime:F0}s under " +
                               $"{currentConfig.dispatchingRule} before the agent takes over.");
@@ -1030,6 +1038,10 @@ namespace Assets.Scripts.Simulation
                 FinaliseEpisode();
                 return;
             }
+
+            // Twin state snapshot at a re-plan boundary: the state after every tick before this one (read-only).
+            if (_nextSyncTick > 0 && _episodeTicks >= _nextSyncTick)
+                WriteTwinSnapshot();
 
             CheckFirstStall();
             _collisions.Tick(agvPool.AllAGVs, SimTime, Time.fixedDeltaTime,
@@ -1262,6 +1274,45 @@ namespace Assets.Scripts.Simulation
             if (n >= guard)
                 SimLogger.Error("[Orchestrator] DrainHeuristicDecisions hit guard — possible " +
                                 "decision that doesn't change state. Investigate FindNextDecision.");
+        }
+
+        /// <summary>
+        /// "-twinsync": the boundary ticks of this episode's snapshots, warm-up end + j x interval for
+        /// j = 0 .. round(EpisodeDurationSeconds / interval) - 1 (unbounded without a fixed duration).
+        /// </summary>
+        private void ArmTwinSync(FJSSPJobDefinition[] jobDefs)
+        {
+            _nextSyncTick = -1;
+            _syncIndex = 0;
+            _syncJobDefs = null;
+            if (!TwinStateExport.Enabled) return;
+            double window = currentConfig.Stochastic?.EpisodeDurationSeconds ?? 0.0;
+            _syncCount = window > 0.0 ? (int)Math.Round(window / TwinStateExport.Interval) : int.MaxValue;
+            _syncJobDefs = jobDefs;
+            if (_syncCount > 0)
+                _nextSyncTick = TwinStateExport.BoundaryTick(_warmupEndSimTime, TwinStateExport.TwinDt);
+        }
+
+        private void WriteTwinSnapshot()
+        {
+            int j = _syncIndex;
+            double tSync = _warmupEndSimTime + j * TwinStateExport.Interval;
+            try
+            {
+                string json = TwinStateExport.Build(j, _episodeTicks, SimTime, _warmupEndSimTime, tSync, currentConfig,
+                    _episodeSeed, _episodeSeedIndex, Jobs, layoutManager, trafficZoneManager, agvPool,
+                    PreDispatchLeadTime, _syncJobDefs, floorAndJobs: j == 0);
+                Channels.TwinSyncChannel.Instance?.SendSnapshot(json);
+            }
+            catch (Exception ex)
+            {
+                SimLogger.Error($"[Orchestrator] Twin snapshot {j} at tick {_episodeTicks} failed: {ex}");
+            }
+            _syncIndex++;
+            _nextSyncTick = _syncIndex < _syncCount
+                ? TwinStateExport.BoundaryTick(_warmupEndSimTime + _syncIndex * TwinStateExport.Interval,
+                                               TwinStateExport.TwinDt)
+                : -1;
         }
 
         /// <summary>

@@ -35,6 +35,7 @@ Side channel usage:
   info["telemetry"]                 # per-episode events, attached when done=True
 """
 
+import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Callable, Dict, Iterable, Optional, Tuple, Union
@@ -49,7 +50,8 @@ from config import (
     GRID_SIZE, GRID_CHANNELS, MAX_JOBS, JOB_FEATURES, MAX_MACHINES, MACHINE_FEATURES,
     SPATIAL_LEN, GLOBAL_SCALARS, EVENT_FLAGS, ACTION_BRANCHES, ACTION_MASK_LEN, obs_total_size, normalize_rule,
 )
-from channels.channels import DecisionViewChannel, EpisodeConfigChannel, EpisodeSeedChannel, EpisodeTelemetryChannel
+from channels.channels import (DecisionViewChannel, EpisodeConfigChannel, EpisodeSeedChannel,
+                               EpisodeTelemetryChannel, TwinSyncChannel)
 from env_wrappers.loopback import LoopbackUnityEnvironment
 from rewards import (
     SENSOR_NAME, LoadedReward, MetricsSnapshot, RewardContext, RewardFunction, elapsed_sim_time, load_reward,
@@ -118,8 +120,13 @@ class UnitySchedulingEnv:
                  target_frame_rate: Optional[int] = -1,
                  extra_args: Optional[list] = None,
                  scenario_generator: Optional[Callable[[int], dict]] = None,
-                 obs_caps: Optional[Tuple[int, int]] = None, py_rules: bool = False):
+                 obs_caps: Optional[Tuple[int, int]] = None, py_rules: bool = False,
+                 twin_sync: Optional[float] = None):
         """
+        @param twin_sync       Twin state snapshots (2026-11-16, twin-sync-poc): launch the player with
+                               -twinsync <seconds>, so it exports its state at warm-up end + j x twin_sync
+                               (des_state/1, TwinSyncChannel); read them with take_snapshots(). Needs a player built
+                               with TwinStateExport; None launches exactly as before.
         @param py_rules        Python rule mode (2026-10-11, env/rules_api): launch the player with -pyrules, so it
                                sends each decision's candidate view (DecisionViewChannel) and step() accepts a
                                rules_api.RulePair as the action (the pair picks in Python; the pick is sent back).
@@ -154,6 +161,8 @@ class UnitySchedulingEnv:
         self.telemetry = EpisodeTelemetryChannel()
         self.py_rules = bool(py_rules)
         self.view_channel = DecisionViewChannel() if self.py_rules else None
+        self.twin_sync = None if twin_sync is None else float(twin_sync)
+        self.sync_channel = TwinSyncChannel() if self.twin_sync is not None else None
         ## @brief Python-rule mode timing: decisions picked in Python and the seconds spent parsing + picking.
         self.py_rule_decisions, self.py_rule_seconds = 0, 0.0
 
@@ -165,6 +174,10 @@ class UnitySchedulingEnv:
             if not decision_drain:
                 raise ValueError("Python rule mode needs decision drain (one Python step per decision)")
             additional_args += ["-pyrules"]
+        if self.twin_sync is not None:
+            if self.twin_sync <= 0:
+                raise ValueError("twin_sync must be a positive interval in seconds")
+            additional_args += ["-twinsync", repr(self.twin_sync)]
         if log_file is not None:
             # Must be absolute: the player does not resolve relative paths against Python's
             # working directory, and exits at startup ("Unable to open log file") if it can't open it.
@@ -179,7 +192,8 @@ class UnitySchedulingEnv:
                 self.config_channel,
                 self.seed_channel,
                 self.telemetry,
-            ] + ([self.view_channel] if self.view_channel is not None else []),
+            ] + ([self.view_channel] if self.view_channel is not None else [])
+              + ([self.sync_channel] if self.sync_channel is not None else []),
             worker_id=worker_id,
             timeout_wait=timeout_wait,
             no_graphics=no_graphics,
@@ -287,6 +301,12 @@ class UnitySchedulingEnv:
         @param clear  Empty Unity's queue and restart its seed index at 0 first.
         """
         self.seed_channel.queue_seeds(list(seeds), clear=clear)
+
+    def take_snapshots(self) -> list:
+        """Twin state snapshots (parsed des_state/1 dicts) that arrived since the last call, oldest first (twin_sync)."""
+        if self.sync_channel is None:
+            raise RuntimeError("take_snapshots needs UnitySchedulingEnv(twin_sync=...) (player flag -twinsync)")
+        return [json.loads(raw) for raw in self.sync_channel.take_all()]
 
     @property
     def current_metrics(self) -> Optional[MetricsSnapshot]:

@@ -250,8 +250,9 @@ class AgvRT:
         self.drop_pos = self.dock = self.milestone = None
         self.pre_arrive, self.pre_yaw = None, 0.0
         self.path, self.idle_since, self.idle_time, self.trips = 0.0, 0.0, 0.0, 0
-        # the current dock handshake (yaw in, goal, first tick, align first), kept with failures only: the heading
-        # of an AGV whose task is cancelled or redirected mid-handshake (Twin._leg_pose)
+        # the current dock handshake (yaw in, goal, first tick, align first): the heading of an AGV whose task is
+        # cancelled or redirected mid-handshake (Twin._leg_pose), and its progress in a state snapshot (des_twin.sync);
+        # kept always since 2026-11-16 (before: with failures only; it never changes an outcome)
         self.hs = None
 
 
@@ -293,6 +294,8 @@ class Twin:
         self._prearrive = {}                               # trace entry "arrive_prepickup" -> its indexes
         self._mprefix = None                               # metrics(): fold over the leading exited jobs
         self._pause_t = None                               # pause_at(): agent mode yields a "pause" before this time
+        self._start_tick = 1                               # first tick the event loop runs; > 1 for a twin resumed from a
+                                                           # state snapshot (des_twin.sync.twin_from_snapshot)
         self.unc = cfg.uncertainty
         self.view = self.observed = None
         if self.unc is not None:
@@ -427,7 +430,7 @@ class Twin:
         return self.makespan is not None
 
     def _events(self):
-        self._wake(1)
+        self._wake(self._start_tick)
         for job in self.pending:
             self._wake(max(1, math.ceil(job.arrival / self.dt - 1e-9)))
         if self.cap_tick is not None:
@@ -743,8 +746,7 @@ class Twin:
         zid, dock = self._pickup_dock(src)
         leg = self._drive(a, zid, dock.approach, "dock")
         done, yaw = handshake_done(self.kin, leg.end_yaw, heading(*dock.facing), leg.arrive_tick, True)
-        if self.fail is not None:
-            a.hs = (leg.end_yaw, heading(*dock.facing), leg.arrive_tick, True)
+        a.hs = (leg.end_yaw, heading(*dock.facing), leg.arrive_tick, True)
         a.state, a.leg, a.dock = "to_pickup", leg, dock
         a.job, a.source, a.target, a.drop_pos = job.id, src.id if src else -1, target.id if target else -1, drop_pos
         a.pos, a.yaw, a.zone = leg.end_pos, yaw, leg.end_zone
@@ -780,12 +782,10 @@ class Twin:
         goal = heading(*a.dock.facing)
         if a.pre_arrive <= self.k - 1:   # already waiting at the dock: re-armed handshake from this tick
             done, yaw = handshake_done(self.kin, a.pre_yaw, goal, self.k, False)
-            if self.fail is not None:
-                a.hs = (a.pre_yaw, goal, self.k, False)
+            a.hs = (a.pre_yaw, goal, self.k, False)
         else:                            # still on the way: the normal arrival
             done, yaw = handshake_done(self.kin, a.leg.end_yaw, goal, a.pre_arrive, True)
-            if self.fail is not None:
-                a.hs = (a.leg.end_yaw, goal, a.pre_arrive, True)
+            a.hs = (a.leg.end_yaw, goal, a.pre_arrive, True)
             pre = (round(a.pre_arrive * self.dt, 2), a.id, "arrive_prepickup", job.id)
             at = self._prearrive.get(pre)
             if at:                        # it now arrives as MovingToPickup, as Unity logs it (first match)
@@ -813,8 +813,7 @@ class Twin:
             leg = plan_leg(self.kin, self.floor, self.k, a.pos, a.yaw, a.zone, route, dock.approach, "dock")
             a.path += leg.path_length
             done, yaw = handshake_done(self.kin, leg.end_yaw, heading(*dock.facing), leg.arrive_tick, True)
-            if self.fail is not None:
-                a.hs = (leg.end_yaw, heading(*dock.facing), leg.arrive_tick, True)
+            a.hs = (leg.end_yaw, heading(*dock.facing), leg.arrive_tick, True)
             a.state, a.leg, a.dock = "to_dropoff", leg, dock
             a.pos, a.yaw, a.zone = leg.end_pos, yaw, leg.end_zone
             a.milestone = (done + 1, "dropoff")

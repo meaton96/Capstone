@@ -267,6 +267,39 @@ def dock_yaw_after(kin, yaw, goal, first_tick, last_tick, align_first):
     return yaw
 
 
+def handshake_progress(kin, yaw, goal, first_tick, align_first, last_tick):
+    """(yaw, aligned ticks) after agent tick last_tick of a handshake that began at first_tick: handshake_done's loop
+    stopped early. The aligned ticks are the decrements of AGVController's float32 pickup / dropoff timer so far, so the
+    timer then reads f32_countdown(handshake, dt, steps=count)[1] (state snapshots, des_twin.sync)."""
+    if last_tick < first_tick:
+        return yaw, 0
+    if align_first:
+        yaw = kin.rotate(yaw, goal)
+    count = 0
+    for _ in range(first_tick, last_tick + 1):
+        if abs(angdiff(yaw, goal)) <= kin.align_thr:
+            count += 1
+        else:
+            yaw = kin.rotate(yaw, goal)
+    return yaw, count
+
+
+def handshake_resume(kin, yaw, goal, first_tick, timer, dt):
+    """handshake_done for an AGV already at its dock (aligned once on arrival) whose float32 timer reads `timer`:
+    (tick the handshake completes, yaw). The timer runs down by dt on every aligned tick from first_tick on; on the
+    others the AGV turns toward the dock. Equals handshake_done's continuation when timer is its value so far."""
+    left = f32_countdown(timer, dt, until=0.0)[0]
+    t, count = first_tick, 0
+    while True:
+        if abs(angdiff(yaw, goal)) <= kin.align_thr:
+            count += 1
+            if count >= left:
+                return t, yaw
+        else:
+            yaw = kin.rotate(yaw, goal)
+        t += 1
+
+
 def handshake_done(kin, yaw, goal, first_tick, align_first):
     """Tick the handshake completes at a dock reached (align_first) or re-armed at first_tick. The AGV turns
     toward the dock's facing direction and the timer only runs on ticks it is within alignment_threshold."""
