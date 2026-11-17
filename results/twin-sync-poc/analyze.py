@@ -160,7 +160,10 @@ def main():
     print(f"  G1 (sync-d300 significantly better than MDD-PTECT in Unity): {'PASS' if g1 else 'FAIL'}")
     print(f"  G2 (sync-d300 keeps >= 50% of the twin gain): {'PASS' if g2 else 'FAIL'}")
     print(f"  G3 (G1 and G2 at 120 s): {'PASS' if g3 else 'FAIL'}")
-    if not (k1 and k3):
+    short = {a: len(wt[a]) for a in task.ARMS if len(wt[a]) < len(SEEDS)}
+    if short:
+        print(f"  -> INCOMPLETE ({short} of {len(SEEDS)} seeds): the criteria are read on seeds 0-19 only")
+    elif not (k1 and k3):
         print("  -> a check failed: the criteria are not read (fix and rerun)")
     elif g1 and g2 and g3:
         print("  -> G1-G3 PASS: the planner keeps most of its gain with Unity as the plant on B2")

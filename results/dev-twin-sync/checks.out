@@ -1,0 +1,26 @@
+== dev-twin-sync checks 2026-11-17T01:13:29-05:00, git c18c2b2e, player 5166fff3
+resume seed 0 MDD-PTECT random: 40/40 pauses exact (round trip and continuation); sub-states covered {'Idle': 164, 'MovingToDropoff': 40, 'MovingToDropoff:at_dropoff': 2, 'MovingToPickup': 22, 'MovingToPickup:at_pickup': 6, 'MovingToPrePickup': 15, 'MovingToPrePickup:at_pickup': 2, 'ReturningToParking': 29}
+resume seed 1 MDD-PTECT random: 80/80 pauses exact (round trip and continuation); sub-states covered {'Idle': 377, 'MovingToDropoff': 54, 'MovingToDropoff:at_dropoff': 9, 'MovingToPickup': 58, 'MovingToPickup:at_pickup': 1, 'MovingToPrePickup': 16, 'ReturningToParking': 45}
+resume seed 2 SRT-PECT random: 80/80 pauses exact (round trip and continuation); sub-states covered {'Idle': 350, 'MovingToDropoff': 79, 'MovingToDropoff:at_dropoff': 12, 'MovingToPickup': 68, 'MovingToPickup:at_pickup': 3, 'MovingToPrePickup': 13, 'MovingToPrePickup:at_pickup': 3, 'ReturningToParking': 32}
+resume seed 3 MDD-PTECT events: 120/120 pauses exact (round trip and continuation); sub-states covered {'Idle': 468, 'MovingToDropoff': 102, 'MovingToDropoff:at_dropoff': 15, 'MovingToDropoff:picked_flag': 4, 'MovingToPickup': 89, 'MovingToPickup:at_pickup': 9, 'MovingToPrePickup': 57, 'MovingToPrePickup:at_pickup': 11, 'ReturningToParking': 81, 'ReturningToParking:delivered_flag': 4, 'machine:almost_flag': 54, 'machine:finished_flag': 58}
+resume seed 4 ATC-PECT events: 120/120 pauses exact (round trip and continuation); sub-states covered {'Idle': 567, 'MovingToDropoff': 83, 'MovingToDropoff:at_dropoff': 7, 'MovingToDropoff:picked_flag': 7, 'MovingToPickup': 52, 'MovingToPickup:at_pickup': 14, 'MovingToPrePickup': 51, 'MovingToPrePickup:at_pickup': 11, 'ReturningToParking': 40, 'ReturningToParking:delivered_flag': 8, 'machine:almost_flag': 46, 'machine:finished_flag': 58}
+V1 roundtrip results/dev-twin-sync/out/v2_agv1/pdr_s0-1/: PASS (48 snapshots); import mapped approximately: {'zone_waits': 0, 'snap_penalties': 0, 'timer_mismatch': 0, 'down': 0}
+V4 order results/dev-twin-sync/out/v2_agv1/pdr_s0-1/: PASS
+V1 roundtrip results/dev-twin-sync/out/v2b_agv1_dense/pdr_s0-1/: PASS (883 snapshots); import mapped approximately: {'zone_waits': 0, 'snap_penalties': 0, 'timer_mismatch': 0, 'down': 0}
+V4 order results/dev-twin-sync/out/v2b_agv1_dense/pdr_s0-1/: PASS
+V1 roundtrip results/dev-twin-sync/out/v6_sync/sync-d300_s0-0/: PASS (72 snapshots); import mapped approximately: {'zone_waits': 6, 'snap_penalties': 0, 'timer_mismatch': 0, 'down': 0}
+V4 order results/dev-twin-sync/out/v6_sync/sync-d300_s0-0/: PASS
+V2 step results/dev-twin-sync/out/v2_agv1/pdr_s0-1/: PASS (46/46)
+V2 detail results/dev-twin-sync/out/v2_agv1/pdr_s0-1/: max AGV position difference 2.76e-05 m, yaw 0.000417 deg, handshake timer 0 s, machine remaining 0 s
+V2 step results/dev-twin-sync/out/v2b_agv1_dense/pdr_s0-1/: PASS (881/881)
+V2 detail results/dev-twin-sync/out/v2b_agv1_dense/pdr_s0-1/: max AGV position difference 4.65e-05 m, yaw 0.00438 deg, handshake timer 0 s, machine remaining 0 s
+V5 regress results/dev-twin-sync/out/v5_flag_on/pdr_s0-1 vs /home/ubuntupc/Documents/Github/Capstone/results/eval-alpha-unity/out/b2/pdr_s0-9/episodes.csv: PASS
+V5 regress results/dev-twin-sync/out/v5_flag_off/pdr_s0-1 vs /home/ubuntupc/Documents/Github/Capstone/results/eval-alpha-unity/out/b2/pdr_s0-9/episodes.csv: PASS
+V5 regress results/dev-twin-sync/out/v5_flag_on/pdr_s0-1 vs results/dev-twin-sync/out/v5_flag_off/pdr_s0-1/episodes.csv: PASS
+V5 decisions.csv on = off: identical
+V5 regress results/dev-twin-sync/out/v5_fail_new vs results/dev-twin-sync/out/v5_fail_old/episodes.csv: PASS
+V5 failure-on decisions.csv new = old: identical
+plant seed 0 d120: real 81.378671 vs rq2-replan 81.378671 (equal); schedule equal (180 re-plans); round-trip differences 0; 897 s
+plant seed 0 d300: real 81.378671 vs rq2-replan 81.378671 (equal); schedule equal (72 re-plans); round-trip differences 0; 189 s
+plant seed 1 d300: real 22.219750 vs rq2-replan 22.219750 (equal); schedule equal (72 re-plans); round-trip differences 0; 303 s
+V6: sync-d300_s0-0: 1 episodes in 754 s

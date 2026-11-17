@@ -250,13 +250,17 @@ def main(argv=None):
     ap.add_argument("--no-fleet-schedule", action="store_true",
                     help="dev checks: drop the scenario's agvSchedule (B2's short-fleet blocks), e.g. with --agvs 1")
     ap.add_argument("--no-sync-flag", action="store_true", help="dev check V5: launch without -twinsync (pdr only)")
+    ap.add_argument("--sync-interval", type=float, default=None,
+                    help="dev checks: the -twinsync interval of a pdr / open arm (default 300 s)")
+    ap.add_argument("--load-scale", type=float, default=None,
+                    help="dev checks: B2 with every utilization range x this (as rq3-gen-v5's scaled_load)")
     ap.add_argument("--worker-id", type=int, default=None)
     a = ap.parse_args(argv)
     mode, interval = parse_arm(a.arm)
     out = Path(a.out_root).resolve() / f"{a.arm}_s{a.seeds}"
     gate = Path(a.out_root).resolve() == (HERE / "out").resolve()
     if gate and ((a.arm, a.seeds) not in tasks() or a.agvs is not None or a.window != WINDOW or a.no_sync_flag
-                 or a.no_fleet_schedule):
+                 or a.no_fleet_schedule or a.sync_interval is not None or a.load_scale is not None):
         ap.error("the gate output (out/) takes only the task list's (arm, seeds) at the B2 settings")
     if (out / "DONE").exists():
         print(f"{out.name}: done, skipped")
@@ -289,7 +293,14 @@ def main(argv=None):
     worker = PlannerWorker() if mode == "sync" else None          # forked before any gRPC thread exists
     policy = SyncPolicy(a.arm, out, worker, a.max_parallel, a.keep_snapshots, a.window)
 
-    sync_interval = None if a.no_sync_flag else (interval or 300.0)
+    if a.sync_interval is not None and mode == "sync":
+        ap.error("--sync-interval is for pdr / open arms (a sync arm snapshots at its own interval)")
+    sync_interval = None if a.no_sync_flag else (interval or a.sync_interval or 300.0)
+    params = json.loads(json.dumps(B2))
+    if a.load_scale is not None:
+        for prof in params["load_mix"]:
+            prof["utilization"] = [round(u * a.load_scale, 4) for u in prof["utilization"]]
+            prof["lull_utilization"] = [round(u * a.load_scale, 4) for u in (0.2, 0.4)]
     orig_env = ue.UnitySchedulingEnv
 
     class SyncEnv(orig_env):
@@ -325,13 +336,14 @@ def main(argv=None):
     ev = ["--unity-path", str(player), "--no-graphics", "--base-worker-id", str(wid),
           "--reward-spec", str(code / "config" / "rewards" / "tardiness.json"),
           "--scenario-generator", "randomized", "--random-warmup", "--episode-duration-seconds", repr(a.window),
-          "--params", json.dumps(B2), "--seeds", a.seeds, "--slot-seconds", "0",
+          "--params", json.dumps(params), "--seeds", a.seeds, "--slot-seconds", "0",
           "--device", "cpu", "--pdr", "MDD-PTECT", "--out", str(out), "--decision-log"]
     if a.agvs is not None:
         ev += ["--agvs", str(a.agvs)]
     stamp = (code.parent / "STAMP").read_text() if (code.parent / "STAMP").exists() else "live env (dev run)"
     cond = {"arm": a.arm, "seeds": a.seeds, "mode": mode, "interval": interval, "sync_flag": sync_interval,
-            "agvs": a.agvs, "window": a.window, "no_fleet_schedule": a.no_fleet_schedule, "max_parallel": a.max_parallel, "player": str(player),
+            "agvs": a.agvs, "window": a.window, "no_fleet_schedule": a.no_fleet_schedule,
+            "sync_interval": a.sync_interval, "load_scale": a.load_scale, "max_parallel": a.max_parallel, "player": str(player),
             "player_md5": md5, "worker_id": wid, "code": str(code), "stamp": stamp, "evaluate_args": ev}
     (out / "cond.json").write_text(json.dumps(cond, indent=1))
     t0 = time.time()

@@ -1,8 +1,10 @@
-# twin-sync-poc: the twin planner with Unity as the plant (design, 2026-11-16)
+# twin-sync-poc: the twin planner with Unity as the plant (2026-11-16)
 
-Status: **design for the user's approval. Nothing is built or run.** Plan `docs/Plans/REMAINING_WORK_PLAN_2026-10-23.md`
-§10.2 (= §5 steps 1-2), kept on 11-16 as a proof of concept ("I think the twin sync is still interesting PoC"), lower
-priority than the December chapters. Built on branch `claude/twin-sync-poc-0231de`; the decisions are in §11.
+Status: **design approved by the user 11-16 ("Approve both": all 9 decisions of §11 as proposed); built and checked
+11-16 (`../dev-twin-sync`: all checks pass); the gate is set up for the lab (§12) and not run.** Plan
+`docs/Plans/REMAINING_WORK_PLAN_2026-10-23.md` §10.2 (= §5 steps 1-2), kept on 11-16 as a proof of concept ("I think
+the twin sync is still interesting PoC"), lower priority than the December chapters. Branch
+`claude/twin-sync-poc-0231de`.
 
 ## Why
 - Paper C's planner forks the running twin every Δ and picks the v5 pair for the next interval. Every result so far
@@ -336,3 +338,41 @@ Lab slots: 2 per `pdr` / `open` task and 4 per `sync` task (player + up to 6 sho
    and on. Local runs only; no cluster copy.
 9. **Latency.** Proposed: zero compute latency (Unity waits for each plan), as in the twin-only exact runs; latency
    stays axis 7's question.
+
+## 12. Built and set up (11-16)
+**Build.** The design is built as written in §1-§4 and §8 (`../dev-twin-sync/README.md` lists every file). The player is
+`linux_server/` Simulation.dll `5166fff3f2eada7ac7885e548338c6e8`; its notes are in `linux_server/BUILD_NOTES.md`.
+Departures from the design:
+- Unity sends each machine's float32 duration and remaining time; Python derives the operation's start tick from the
+  countdown (exact, V1).
+- A decision on the plant's first-decision tick counts as slot 0. Unity's float32 times can put the plant's t0 a hair
+  after the twin's clock on that tick.
+- The pdr and open arms run the player with `-twinsync 300` and ignore the snapshots. Every arm then runs the same
+  build and flags (§6).
+- The planner worker forks 3 children at a time by default (`--max-parallel`); the forks are deterministic.
+
+**Checks (`../dev-twin-sync`).**
+- V1 round trip: 1,003 Unity snapshots, all identical.
+- V2 at 1 AGV: 927 / 927 intervals reproduce Unity's next snapshot.
+- V3: the snapshot planner equals rq2-replan exactly on 3 / 3 runs.
+- V4: delivery order, every run.
+- V5: the B2 rows are identical with the flag off and on, and identical to the resume player; so is a failure-on cell.
+- V6: one planner-driven B2 episode completes.
+
+K2 of §6 is therefore met.
+
+**Lab (for the coordinating session).** The gate needs this player in the main checkout's `linux_server/`. `launch.sh`
+exports its md5, so `task.py` refuses any other player.
+- launch: `results/twin-sync-poc/launch.sh 5 3` (from the repo root).
+  - 5 tasks at a time, 3 planner forks per sync task.
+  - The 10 tasks (5 arms × seeds 0-9 / 10-19) go costliest first.
+  - Finished tasks are skipped, so a relaunch resumes.
+  - The first launch freezes `env/` into `code/` (STAMP: git HEAD).
+- done check: `results/twin-sync-poc/ALL_DONE` (written when all 10 `out/<arm>_s<seeds>/DONE` exist).
+- analysis: `.venv/bin/python results/twin-sync-poc/analyze.py > results/twin-sync-poc/analysis.out` (checks K1 and
+  K3, criteria G1-G3, the reported comparisons; `summary.csv`).
+- slots: about 4 per sync task (player ≈ 1.7 cores + forks) and 2 per pdr / open task, so about 16 at W = 5.
+- wall time:
+  - unloaded about 1.5 h; the longest task, sync-d120 over 10 seeds, is about 10 × (3.5 + ~3) min;
+  - under the 11-16 GP load (load ~45 on 32 cores) a B2 episode took 12-20 min, so allow 4-6 h.
+- core-hours: about 16 (§9).

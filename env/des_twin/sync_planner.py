@@ -45,7 +45,9 @@ def _tail(tw, gen, prefix, pair, t0, slot, warmup, next_tick=None):
                 continue
             if t0 is None:
                 t0 = tw.now
-            kk = int((tw.now - t0) // slot)
+            # slot of this decision; a decision on the plant's first-decision tick can come out a hair before the
+            # plant's t0 (Unity reports times as float32), and belongs to slot 0
+            kk = max(0, int((tw.now - t0) // slot))
             p = prefix[kk] if kk < len(prefix) else pair
             y = gen.send(tuple(p.split("-")))
     except StopIteration:

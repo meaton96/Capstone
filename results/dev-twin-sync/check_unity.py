@@ -5,7 +5,8 @@
   roundtrip <dir>        V1: every snapshot -> twin_from_snapshot -> snapshot_of: discrete fields equal, poses within
                          1e-4 m, timers / remaining times within 1e-6 s; prints the import's sync_stats
   step <dir> <pair>      V2: twin from snapshot j, run with <pair> to the next boundary tick, compared with Unity's
-                         snapshot j + 1 (the same tolerances); exact at 1 AGV (no contention)
+                         snapshot j + 1 (discrete fields equal, poses 1e-4 m, yaw 0.01 deg, timers 1e-6 s); passes at
+                         1 AGV (no contention)
   order <dir>            V4: per episode, snapshots j = 0 .. n - 1 without gaps and each at or before the decision it
                          arrived with
   regress <dir> <ref>    V5: episode rows equal to a reference episodes.csv on the shared seeds (window tardiness,
@@ -89,7 +90,9 @@ def step(d, pair):
                     y = gen.send(halves)
             except StopIteration:
                 pass
-            diffs = compare_snapshots(snapshot_of(tw, K), nxt) if reached else [("pause", "not reached", K)]
+            # yaw within 0.01 deg: the twin turns toward floor geometry that des_floor.json rounds to 1e-4 m, which on a
+            # short final segment (parking) moves the heading by up to ~0.005 deg; positions keep 1e-4 m (a tick is 0.07 m)
+            diffs = compare_snapshots(snapshot_of(tw, K), nxt, yaw_tol=0.01) if reached else [("pause", "not reached", K)]
             n_all += 1
             if diffs:
                 bad += 1
