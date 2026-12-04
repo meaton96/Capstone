@@ -12527,6 +12527,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1430848473}
   - component: {fileID: 1430848472}
+  - component: {fileID: 1430848474}
   m_Layer: 0
   m_Name: VisualController
   m_TagString: Untagged
@@ -12577,6 +12578,42 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1430848474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1430848471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb4bf0216843f8b597f140ccf04cd66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Demo.KenneySkin
+  millModel: {fileID: 919132149155446097, guid: 293f30a4b3bb5e80485e1149895fbd1c, type: 3}
+  latheModel: {fileID: 919132149155446097, guid: b7480170c058c86249790d8138583b9c, type: 3}
+  weldModel: {fileID: 919132149155446097, guid: 5416ae3fce1740ce48b73874abbd320d, type: 3}
+  inspectModel: {fileID: 919132149155446097, guid: c40bf454b240a80ae9c45369bdbd5339, type: 3}
+  assembleModel: {fileID: 919132149155446097, guid: 7ea3cbdeb27a8ca5393a23e31571d8ff, type: 3}
+  conveyorModel: {fileID: 919132149155446097, guid: 1c2eb794000d4a2ccbe73ce68d5dcce8, type: 3}
+  beaconModel: {fileID: 919132149155446097, guid: eec61ee74e66d750d9bb32ea39471ff8, type: 3}
+  agvChassisModel: {fileID: 919132149155446097, guid: fb1dc4ca059a735c48cf1bd709aee3ed, type: 3}
+  agvConsoleModel: {fileID: 919132149155446097, guid: 2e898a121ce66184b9649ac4fab94a5f, type: 3}
+  kenneyMaterial: {fileID: 2100000, guid: 4883f229655adf69a8982c0c4b94e72b, type: 2}
+  barrierModel: {fileID: 919132149155446097, guid: e89afda78ba7bbbae87969106d1d95c7, type: 3}
+  arrowDecalModel: {fileID: 919132149155446097, guid: 4cebf9dab1385292a8f46cf9caaba4fb, type: 3}
+  parkingDecalModel: {fileID: 919132149155446097, guid: a35823eea76cd0ae9a4d2f0245aeef7d, type: 3}
+  hopperModel: {fileID: 919132149155446097, guid: 1ff02af83ed74d7a8aa72e9d261d0717, type: 3}
+  boxPileModel: {fileID: 919132149155446097, guid: 0eed696481e18bf3ba42fb6d1d28d7c9, type: 3}
+  jobBoxModel: {fileID: 919132149155446097, guid: 15d9561cb2a19df8ca285f15eeeebd42, type: 3}
+  beltTop: 0.25
+  beltWidth: 0.5
+  machineScale: 0.85
+  arrowScale: 0.9
+  floorColor: {r: 0.27, g: 0.28, b: 0.36, a: 1}
+  backgroundColor: {r: 0.15, g: 0.15, b: 0.2, a: 1}
+  labelsVisible: 0
+  pauseAtHandoff: 0
 --- !u!1 &1446658431
 GameObject:
   m_ObjectHideFlags: 0
