@@ -1,0 +1,35 @@
+# "Which AGV?" live-learning demo: PPO settings tuned to learn in about a minute.
+#
+# One decision per episode (a contextual bandit: 6 job positions x 2 AGVs), reward = -route metres / 60.
+# Small, fast updates: a policy update every 64 picks, a large learning rate and clip range, little entropy,
+# so the chart moves visibly within the first minute instead of drifting for ten.
+behaviors:
+  WhichAgv:
+    trainer_type: ppo
+    hyperparameters:
+      batch_size: 32
+      buffer_size: 64
+      learning_rate: 3.0e-3
+      learning_rate_schedule: constant
+      beta: 5.0e-4
+      beta_schedule: constant
+      epsilon: 0.3
+      epsilon_schedule: constant
+      lambd: 0.9
+      num_epoch: 8
+    network_settings:
+      normalize: false
+      hidden_units: 32
+      num_layers: 2
+    reward_signals:
+      extrinsic:
+        gamma: 0.9
+        strength: 1.0
+    time_horizon: 8
+    max_steps: 200000
+    summary_freq: 256
+    checkpoint_interval: 5000
+    keep_checkpoints: 2
+
+torch_settings:
+  device: cpu

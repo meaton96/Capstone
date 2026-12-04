@@ -104,3 +104,10 @@ tools/lab/state/
 /.lab
 
 results/
+
+# Asset Store art (EK Studio LowPoly Factory Machine Packs): licensed per seat, not redistributable in this public repo.
+# Install from the Asset Store into Capstone/Assets/ to use the demo visuals (FactoryArt.asset points at them).
+/Capstone/Assets/LowPoly Factory Machine Pack*/
+/Capstone/Assets/LowPoly Factory Machine Pack*.meta
+/Capstone/Assets/EKstudio/
+/Capstone/Assets/EKstudio.meta

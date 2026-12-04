@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd5ee11915ea2182f9121584356092e3, type: 3}
+  m_Name: FactoryArt
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Demo.FactoryArt
+  machines:
+  - {fileID: 5413899456273105743, guid: 0111420de675598429f2e046d5910d83, type: 3}
+  - {fileID: 3213081163880489761, guid: 7a22cf5daa9557144a6ab23c66060ad7, type: 3}
+  - {fileID: 2711061891665935332, guid: 8cb7401bd30cb8845a122e8ccb99ec44, type: 3}
+  - {fileID: 5546475599178547258, guid: 9ba65361bf6d49740b78a71042cc04be, type: 3}
+  - {fileID: 6584036378540417293, guid: 8bcbd82c7f4b626428162bdb5268860b, type: 3}
+  - {fileID: 5508546168259233609, guid: d181aeca8a9e6ca4faae8b513fd4dfbe, type: 3}
+  conveyor: {fileID: 4329719776507491514, guid: 6b169976f74f441438aa4875af8cc32f, type: 3}
+  box: {fileID: 4895297166475450436, guid: ff62a9a06953bff41a16386d594d9ae3, type: 3}
+  barrier: {fileID: 1486975517201528165, guid: 51c3795c6fa7db741abd0c83c156ac53, type: 3}
+  cone: {fileID: 8993602736197836425, guid: b276f71687302b24a9fd34de122b7d6a, type: 3}
+  pallet: {fileID: 8521965932468539900, guid: d0d414efb34af09479509bec226c3a71, type: 3}
+  barrel: {fileID: 1936835853780180228, guid: 7c11b90cbd0c33f4eb9a9859c962caa6, type: 3}
+  palette: {fileID: 2100000, guid: 652f0ece168ddb94cbb56cff5e095848, type: 2}
+  ground: {fileID: 4589502511820458942, guid: dd0eb10ff6570fc40ad55ee0be68c116, type: 3}
+  groundSize: 140.58
