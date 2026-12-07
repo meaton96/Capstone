@@ -22,7 +22,17 @@ namespace Assets.Scripts.Editor
         [MenuItem("Capstone/Demo/Build Which AGV (Linux)")]
         public static void WhichAgvLinux() => Build(BuildTarget.StandaloneLinux64, "../builds/demo/linux/WhichAgv.x86_64");
 
-        private static void Build(BuildTarget target, string outputPath)
+        /// The race (demo/race/race.py): the full simulation scene as a graphical player. Its RaceDirector stays
+        /// dormant unless the player is launched with -race, so it otherwise plays as the experiment player does.
+        private const string RaceScene = "Assets/Scenes/SimulationGrid.unity";
+
+        [MenuItem("Capstone/Demo/Build Race (macOS)")]
+        public static void RaceMac() => Build(BuildTarget.StandaloneOSX, "../builds/demo/macos/Race.app", RaceScene);
+
+        [MenuItem("Capstone/Demo/Build Race (Linux)")]
+        public static void RaceLinux() => Build(BuildTarget.StandaloneLinux64, "../builds/demo/linux_race/Race.x86_64", RaceScene);
+
+        private static void Build(BuildTarget target, string outputPath, string scene = WhichAgvScene)
         {
             if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, target))
             {
@@ -40,7 +50,7 @@ namespace Assets.Scripts.Editor
 
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
-                scenes = new[] { WhichAgvScene },
+                scenes = new[] { scene },
                 locationPathName = outputPath,
                 target = target,
                 targetGroup = BuildTargetGroup.Standalone,
