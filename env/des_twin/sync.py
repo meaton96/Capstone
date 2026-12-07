@@ -397,7 +397,7 @@ def compare_snapshots(a, b, pos_tol=1e-4, yaw_tol=1e-3, time_tol=1e-6, timers=Tr
 
     Discrete fields must be equal; AGV poses within pos_tol (m) / yaw_tol (deg); machine remaining times and AGV
     timers within time_tol (s); belts as sets of job ids (a delivered-flag job is on Unity's belt but not yet the twin's,
-    so it is left out of both)."""
+    so it is left out of both), and no route for an AGV with a milestone flag raised (the twin plans that leg at K)."""
     out = []
     if a["tick"] != b["tick"]:
         return [("tick", a["tick"], b["tick"])]
@@ -434,7 +434,12 @@ def compare_snapshots(a, b, pos_tol=1e-4, yaw_tol=1e-3, time_tol=1e-6, timers=Tr
         if y is None:
             out.append((f"agv {aid}", "present", "missing"))
             continue
+        # a milestone flag raised at K - 1 (picked up / delivered): the twin plans the next leg at tick K, Unity has
+        # sometimes planned it already, so the route is left out (the belts' one-tick offset; twin-sync-poc README §13)
+        flag = any(v.get(f) for v in (x, y) for f in ("picked_flag", "delivered_flag"))
         for k in AGV_KEYS:
+            if k == "route" and flag:
+                continue
             if x.get(k) != y.get(k):
                 out.append((f"agv {aid} {k}", x.get(k), y.get(k)))
         if math.dist(x["pos"], y["pos"]) > pos_tol:

@@ -1,10 +1,12 @@
 # twin-sync-poc: the twin planner with Unity as the plant (2026-11-16)
 
-Status: **design approved by the user 11-16 ("Approve both": all 9 decisions of §11 as proposed); built and checked
-11-16 (`../dev-twin-sync`: all checks pass); the gate is set up for the lab (§12) and not run.** Plan
+Status: **done 2026-11-17 16:34 (lab, 1 h 55 min): G1 PASS, G2 FAIL (retention 0.48 < 0.50), G3 FAIL, so partial
+transfer (§13).** The first analysis failed K3 on a comparator artifact. That was diagnosed, the comparator corrected
+and the round trip recomputed on every saved snapshot (§13), and K3 then passes. The criteria are unchanged by the
+correction, because the planner never reads the comparison. The design was approved by the user 11-16 ("Approve both":
+all 9 decisions of §11 as proposed), and built and checked 11-16 (`../dev-twin-sync`). Plan
 `docs/Plans/REMAINING_WORK_PLAN_2026-10-23.md` §10.2 (= §5 steps 1-2), kept on 11-16 as a proof of concept ("I think
-the twin sync is still interesting PoC"), lower priority than the December chapters. Branch
-`claude/twin-sync-poc-0231de`.
+the twin sync is still interesting PoC"), lower priority than the December chapters. Merged into main 11-17 (120efabe).
 
 ## Why
 - Paper C's planner forks the running twin every Δ and picks the v5 pair for the next interval. Every result so far
@@ -376,3 +378,73 @@ exports its md5, so `task.py` refuses any other player.
   - unloaded about 1.5 h; the longest task, sync-d120 over 10 seeds, is about 10 × (3.5 + ~3) min;
   - under the 11-16 GP load (load ~45 on 32 cores) a B2 episode took 12-20 min, so allow 4-6 h.
 - core-hours: about 16 (§9).
+
+## 13. Results (2026-11-17)
+Lab run 14:39-16:34, player 5166fff3, code frozen at 120efabe (`code/STAMP`), all 100 Unity episodes (5 arms × 20
+seeds) finished. Output `analysis.out`, `summary.csv`, `k3_recheck.out`.
+
+**Checks.**
+- **K1 PASS:** `pdr` on the new player with `-twinsync` on equals `../eval-alpha-unity`'s rows on 20 / 20 seeds.
+- **K2:** met (`../dev-twin-sync`, §12).
+- **K3, first analysis FAIL; PASS after the comparator correction.**
+  - The episodes were clean (no deadlock, time-out or tick error), all re-plans were made (72 / 180), the jobs and
+    floor matched and there were no snapshot gaps.
+  - The round trip differed on 6 of 5,040 re-plan snapshots, one in each of six episodes (`sync-d300` s2,
+    `sync-d120` s9, s11-s14). Every difference is the same field: one AGV's `route` is set in Unity's snapshot and
+    empty in the twin's re-export.
+  - All six AGVs had a milestone flag raised at tick K − 1: three `picked_flag` in MovingToDropoff, and three
+    `delivered_flag` in ReturningToParking. The import puts that milestone at tick K and plans the next leg there
+    (`des_twin/sync.py` docstring), so the twin's state at K has no route yet. Unity had already planned the leg in
+    the same frame. This is the one-tick offset the comparator already allows for on belts.
+  - They are the only six AGV-snapshots with a flag raised among the 5,040, which is why V1's 1,003 dev snapshots
+    never hit it.
+- **Correction.** `k3_recheck.py` reruns the round trip on every saved snapshot.
+  - It uses the frozen import and export that ran. The comparator leaves out `route` for an AGV with either flag
+    raised, the same rule as the belts.
+  - It also checks each left-out leg. In five cases the twin rebuilt from the snapshot and run one tick holds exactly
+    Unity's route. In the sixth (`sync-d300` s2 j10, a returning AGV) both Unity and the twin make an agent decision
+    at tick K, and the twin's AGV leaves on a new pickup. Unity's decisions.csv has the decision at that tick, but it
+    does not record the AGV.
+  - Result: 0 differences, and 6 / 6 left-out legs confirmed.
+  - The recomputed original comparator reproduces the run's logged counts on every snapshot. The planner never reads
+    the comparison, so a Unity rerun would repeat the episodes exactly; the recheck stands in for it.
+  - The same rule is now in `env/des_twin/sync.py`'s `compare_snapshots` for later runs, and
+    `env/tests/test_twin_sync.py` passes. This is a correction to a check made after the run; it is reported as such.
+
+**Criteria** (% window tardiness vs MDD-PTECT in the same simulator, seeds 0-19):
+
+| arm | Unity | twin (`../rq2-replan`, same seeds) | retention |
+|---|---|---|---|
+| sync-d300 | −5.69% [−9.87, −2.59], 18/2, p 0.001 | −11.93% [−15.46, −8.53], 20/0 | 0.48 [0.24, 0.80] |
+| sync-d120 | −6.22% [−11.14, −2.70], 17/3, p 0.003 | −13.31% [−17.31, −9.58], 20/0 | 0.47 [0.22, 0.82] |
+
+- **G1 PASS:** the synced planner is significantly better than MDD-PTECT in Unity at 300 s.
+- **G2 FAIL:** retention 0.48 is just below the pre-declared 0.50 (point estimate). The CI [0.24, 0.80] spans the bar,
+  so the data cannot tell 0.48 from 0.50.
+- **G3 FAIL:** at 120 s the gain is significant (−6.22%, p 0.003), but retention is 0.47.
+- **Reading (§6): G1 PASS, G2 or G3 FAIL, so the gain carries but shrinks: partial transfer.** No further Unity work
+  (including `twin-sync-m100`, §7) without the user.
+
+**Diagnosis** (the reading asks for the prediction error and the open-loop arms):
+- **Sync is what carries the gain.** The open-loop arms play the twin-only planner's schedule in Unity without sync.
+  They get −0.68% (300 s) and −0.90% (120 s), neither significant (p 0.43, 0.37). The value of sync, paired, is
+  −5.05% [−7.64, −3.06] (18/2, p 6e-5) at 300 s and −5.36% [−9.42, −2.23] (17/3, p 7e-4) at 120 s. A schedule
+  planned in the twin does not transfer; the planner closed on Unity's state does.
+- **The reference rule transfers.** MDD-PTECT in Unity vs in the twin: −0.87% [−4.50, +2.14], 9/11, p 0.99. The plant
+  gap on the rule is small, so the lost half is in the planner's choices, not in a biased baseline.
+- **The forecast is accurate in aggregate.** One interval ahead, 98.6% (300 s) and 99.2% (120 s) of live jobs are in
+  the predicted state. Mean AGV position error is 3.35 m and 2.25 m. Pooled realised / planned window tardiness is
+  0.99 at the first re-plan, 0.98 a quarter in, and 1.00 at the last, for both intervals.
+- **The choices differ.** The chosen pair agrees with the twin-only planner's in 52.2% (300 s) and 49.2% (120 s) of
+  slots. The planner ranks six pairs whose forecast tails differ by a few percent. In Unity the trajectory after each
+  snapshot drifts from the free-flow continuation (zone waits mapped approximately 115 and 260 times), so part of the
+  ranking does not hold. This is a reading, not a measured decomposition.
+- **Interval.** Unity 120 s vs 300 s: −0.55% [−3.25, +1.74], p 0.4. Re-planning more often does not buy a significant
+  further gain in Unity on B2.
+- **Compute.** 1.2 s mean per re-plan (max 3.1 s) with 3 forks, well inside a 120 s interval.
+
+**What it means for paper C.** The planner keeps about half its twin gain with Unity as the plant: −5.7 to −6.2% vs
+MDD-PTECT, significant at both intervals. That is stated as partial transfer, as pre-declared. The robust finding is
+the value of sync: an open-loop twin schedule gains nothing in Unity (n.s.), while the same planner re-synced to
+Unity's state every interval gains about 5 points. That supports the closed-loop design over plan-once.
+

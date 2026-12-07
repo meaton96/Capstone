@@ -130,6 +130,14 @@ def main():
     k3 = not k3_issues
     print(f"  K3 episodes clean, all re-plans made, snapshots imported and round-tripped: "
           f"{'PASS' if k3 else 'FAIL'} {k3_issues[:8]}")
+    # 11-17 correction (README §13): the round trip recomputed with the corrected comparator (k3_recheck.py) replaces
+    # the run-time one; every other K3 item is unchanged
+    rc = HERE / "k3_recheck.json"
+    if rc.exists() and json.loads(rc.read_text())["k3_roundtrip_pass"]:
+        k3_issues = [x for x in k3_issues if x[2] != "round-trip differences"]
+        k3 = not k3_issues
+        print(f"  K3 with the corrected round trip (k3_recheck.out, README §13): {'PASS' if k3 else 'FAIL'} "
+              f"{k3_issues[:8]}")
 
     # ── criteria ──
     out_rows = []
