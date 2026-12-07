@@ -1,20 +1,25 @@
 # rq2-replan-axes: what sets the best re-plan interval Δ*? (2026-10-29, plan §5b, paper C's main contribution)
 
-Status: **axis 7 approved by the user 11-10 as proposed (§19).**
+Status: **axis 7 done 11-16** (design §19, approved 11-10; 7a §20; 7b §21, lab `rq2-replan-axes-horizon`, 720 tasks,
+finished 11-16 13:23). The twin-only axes end with axis 7 (user, 11-16).
 - **L0, recorded as a result:** under the exact forecast, latency only shifts the re-plan lattice. The forks know when a
   plan acts and the twin is deterministic, so a plan applied T_c late is the zero-latency plan on a lattice shifted by
-  T_c (identical on 3 cases). No latency sweep is run.
-- **7a done (§20): F7a PASS.** On one cluster core the real-time interval keeps ≥ 85% of the best gain at all 35
-  conditions (lowest 92.0%). Only m100's exceeds 60 s: 126 s, keeping 98.4%. Compute starts to bind at about 200
-  machines (about 2.5 min serial locally, 28 s with 6 forks).
-- **7b, the horizon arm** (§19 implementation): 720 tasks; `launch7.sh` adds the pre-declared 7,200 s extension
-  itself. It runs as the local lab entry `rq2-replan-axes-horizon`, about 115 core-h on 20 slots, with readings C7, H1
-  and H2 from `analyze7.py`.
-  - The first run stopped on 11-11 at 590 of 720: a reboot killed it, and the 11-10 real-time guard had stopped 9 tasks
-    at T_c = 0.
-  - The guard was fixed on 11-13 (`run7.py` 1dfd1e7f), and its checks pass. The 590 outputs are kept, and the arm
-    waits to be requeued for the 130 missing tasks.
-- 7c, latency as a factor, goes into axes 4-5's designs.
+  T_c (identical on 3 cases, and on a late first decision, 11-13). No latency sweep is run.
+- **7a (§20): F7a PASS.** On one cluster core the real-time interval keeps ≥ 85% of the best gain at all 35 conditions
+  (lowest 92.0%). Only m100's exceeds 60 s: 126 s, keeping 98.4%.
+- **7b (§21): an hour's look-ahead is enough, and less is not.**
+  - C7 passes. **H1 passes at 3,600 s** (K_H 98 / 94 / 148% at m15 / m50 / m100) and fails at 900 and 1,800 s, so
+    H_min is 3,600 s and the 7,200 s extension did not fire.
+  - **H2 FAILS:** at equal compute, a 30 min horizon at D1 60 s loses about 6 points to the full horizon on 15-50
+    machines, and gains 1.9 at m100.
+  - Short horizons fail because they end before new jobs fall due (allowance about 1,900-2,650 s). They switch pairs
+    4-12 times as often, and at 900 s do worse than planning once.
+  - **At m100 a 1 h horizon beats the full one** (+6.6 against +4.5 points, better on 32 of 40 seeds). The extended
+    replay shows it is real, not lateness pushed past the window: −8.8 [−15.4, −3.4] over the window plus an hour.
+- **Paper C's guidance:** re-plan as often as compute allows, about an hour ahead. That keeps the gain at about a third
+  of the compute, and with it compute does not bind at D1 60 s up to 200 machines on one local core.
+- The first 7b run stopped on 11-11 at 590 of 720 (a reboot, and 9 tasks on a too-strict real-time guard). The guard
+  was fixed on 11-13 and the 130 missing tasks ran on 11-16 (§19).
 
 **§8's fit on axes 1, 2 and 6 done 11-09 17:48** (§18; design §17, approved 11-09; lab `rq2-replan-axes-fit`,
 23 tasks in 4 min 31 s). **F1, F2 and F3 all FAIL.**
@@ -1682,8 +1687,8 @@ the arm.
 **The harness (`run7.py`; `run.py` unchanged).**
 - **Where the code lives.** `run.py` is left as it is (md5 1f09ef96), so every stored output's stamp still names the
   file on disk. `run7.py` imports its instances, episodes and stamps, and adds `run7_py_md5` to each stamp.
-  - The axes 1-6 edits each changed `run.py`'s md5. Only the latest version is on disk, since `results/` is not in
-    git.
+  - The axes 1-6 edits each changed `run.py`'s md5. Only the latest version survives: `results/` is gitignored, and
+    this folder's files were first force-added to git on 11-16 (e31a7519).
   - §16's guarded print is in `run7.py`'s summary line; `run.py`'s stays unguarded.
 - **Latency.** Plan k ≥ 1 is computed at t_k = warm-up + kΔ from the state then, and acts from a_k = t0 + kΔ + T_c.
   - run.py's planner is the case T_c = 0.
@@ -1952,6 +1957,140 @@ S is the simulated seconds one core rolls out per wall second: 6 forks × 6 h ov
   floors or with a slow twin. So "re-plan as often as compute allows" carries no hidden penalty up to 100 machines
   here.
 
+## 21. 7b results: the rollout horizon (11-16, lab `rq2-replan-axes-horizon`)
+
+**Run.** All 720 task outputs exist; the 7,200 s extension did not fire (`out7/DONE`).
+- 590 tasks ran from 11-10 until the reboot of 11-11 (`run7.py` 0c6c571f). The other 130 ran on 11-16 after the guard
+  fix (1dfd1e7f), in 22 min, finishing at 13:23. All ran on the local box, with serial forks and no latency.
+- The analysis is `analysis7.out`; its F7a section is unchanged from §20. The remarks beside the readings are in
+  `axis7_checks.py` → `axis7_checks.out`. They are remarks; the verdicts stand on `analysis7.out`.
+- **Checks.**
+  - **C7 PASS:** MDD-PTECT of all 720 tasks equals their stored full-horizon tasks, with 0 mismatches.
+  - **Stamps OK:** 590 at 0c6c571f and 130 at 1dfd1e7f, the same planner (§19); `run.py` 1f09ef96 on all 720.
+  - **Replays are exact.** A stored schedule played on a fresh twin, with no forks, gives the stored window tardiness
+    on 30 of 30 tries (`axis7_checks.out` (2)). So the end-state replays below describe the same runs.
+
+**Kept share of the full-horizon gain**, K_H = g(D1, H) / g(D1, ∞) [90%] (gain over plan-once in points):
+
+| floor | D1 | full horizon | H 900 s | H 1,800 s | H 3,600 s |
+|---|---|---|---|---|---|
+| m15 (B2) | 60 | +7.28 | −44% [−68, −22], −3.21 | 6% [−25, 32], +0.43 | **98% [78, 121], +7.12** |
+| m15 (B2) | 300 | +7.05 | −43% [−75, −17], −3.02 | 11% [−18, 35], +0.80 | 56% [29, 83], +3.96 |
+| m50 | 60 | +10.19 | −14% [−43, 9], −1.40 | 20% [−9, 44], +2.04 | **94% [69, 115], +9.55** |
+| m50 | 300 | +8.39 | −46% [−91, −11], −3.84 | 39% [0, 67], +3.26 | 73% [46, 98], +6.16 |
+| m100 | 60 | +4.47 | 62% [43, 77], +2.79 | 112% [93, 130], +4.99 | **148% [125, 172], +6.60** |
+| m100 | 300 | +3.44 | 4% [−28, 29], +0.15 | 103% [82, 126], +3.54 | 144% [120, 170], +4.96 |
+
+**Readings (pre-declared, §19).**
+- **H1 (what the horizon costs).**
+  - 900 s: FAIL at all three floors.
+  - 1,800 s: FAIL; it passes only at m100.
+  - **3,600 s: PASS**, with 97.7 / 93.7 / 147.9% at m15 / m50 / m100.
+  - **H_min is 3,600 s.** The extension rule called for 7,200 s at no floor.
+- **H2 (how to spend compute), at H 1,800 s: FAIL.** d = g(D1 60, 1,800) − g(Δ_eq ≈ 382 s, ∞):
+  - m15: −6.00 [−8.25, −3.98];
+  - m50: −6.14 [−8.99, −3.74];
+  - m100: +1.86 [+0.99, +2.72].
+
+  The interval lies below 0 at 2 of 3 floors. On 15-50 machines, cutting the horizon to 30 min so as to re-plan more
+  often loses to keeping the full horizon and re-planning less often.
+
+**Reported beside them.**
+- **Equal compute at the other horizons:**
+
+  | H | Δ_eq | m15 | m50 | m100 |
+  |---|---|---|---|---|
+  | 3,600 s | 198 s | +0.25 [−1.16, +1.77] | +1.01 [−0.97, +2.87] | +2.77 [+1.91, +3.65] |
+  | 900 s | 760 s | −8.46 | −7.78 | +0.04 |
+
+  - At an hour, a 60 s interval with a 1 h horizon ties the full horizon at about 3.3 min on 15-50 machines, and wins
+    at m100.
+  - At D1 300 s the pattern is the same: H 1,800 s against Δ_eq 2,041 s gives −2.81 / −2.00 / +1.60, and H 3,600 s
+    against 1,020 s gives −0.91 / +0.27 / +2.49.
+- **A coarser interval needs a longer horizon.** At D1 300 s, the 1 h horizon keeps only 56% (m15) and 73% (m50).
+- **Short horizons switch far more.** On B2's floor at D1 60 s the planner switches 99 / 61 / 34 times per window at H
+  900 / 1,800 / 3,600 s, against 8 with the full horizon; the other floors are similar.
+- **Wall time follows the rollout volume.** The seconds per full-window re-plan of volume are flat across H within
+  each floor: 7-8 s (m15), 31-34 s (m50) and 82-96 s (m100), with 20 tasks at once. So volume is a fair compute
+  measure for H2. At D1 60 s a 1 h horizon rolls out 0.31 of the full horizon's volume.
+
+**Why short horizons fail on 15-50 machines.**
+- A job's due date is its arrival plus c × its work content, with c 1.75-2.5 and about 3 operations of about 355 s. A
+  new job's allowance is therefore about 1,900-2,650 s.
+- A 900 or 1,800 s rollout ends before most new jobs fall due. Its score barely separates the candidates on the jobs
+  that will be late, so the planner flips pairs from plan to plan. At 900 s it does worse than planning once, on 38 of
+  40 seeds at m15 and 39 of 40 at m50 (`axis7_checks.out` (1)).
+- 3,600 s covers 1.4-1.9 allowances and keeps 94-98%. Per seed it is a coin toss against the full horizon: better on
+  21 of 40 seeds at m15 and 19 at m50.
+- So the horizon a planner needs is set by the due-date allowance, not by the regime block that §19 guessed.
+
+**The m100 result: a 1 h horizon beats the full one. It is a real effect, not a terminal-state artefact.**
+- K_H is 148% at D1 60 s (+6.60 points against +4.47) and 144% at D1 300 s.
+  - The 1 h horizon is better on 32 of 40 seeds.
+  - The mean saving is 9.7 (1000 job-s), against a median of 2.8, so the effect is skewed but broad. Leaving out the 5
+    seeds with the largest differences still gives 120%.
+- **Two ways it could be an artefact, and the checks.**
+  1. **The window measure.** A planner that pushes lateness past the window end would look better than it is. Each
+     schedule was replayed with the window extended by one hour under MDD-PTECT (`axis7_checks.out` (3)). H 3,600 s
+     minus the full horizon at m100 gives:
+     - in the window: −9.68 [−15.75, −4.49];
+     - in the next hour: +0.91 [−0.27, +2.14];
+     - both together: −8.77 [−15.35, −3.43].
+
+     About a tenth of the saving comes back after the window, and the rest holds. Jobs in system at the window end are
+     115 against 114, and overdue 14.6 against 13.7.
+  2. **The truncated score.** A 1 h rollout ignores lateness after t + H. That myopia is already charged to the
+     planner, because the measure is the world's own tardiness over the whole window. Every plan but those of the
+     last hour has lateness beyond its horizon inside that window.
+- **Likely mechanism (not tested).** The full horizon scores each candidate as if it were held to the window end, up to
+  6 h, while the planner switches every few minutes. On the transport-bound 100-machine floor that long hold seems to
+  rank the candidates worse than the next hour does. The 7,200 s extension did not fire, so it is not measured where
+  between 1 h and 6 h the m100 gain peaks.
+- **What it changes upstream.**
+  - Axis 6 and §18 used full-horizon curves, so m100's gain of 4.5 points understates what re-planning buys there.
+    With a 1 h horizon it is 6.6.
+  - The interval reading does not move. D1 300 s keeps 75% of D1 60 s's gain under the 1 h horizon, and 77% under
+    the full one.
+
+**A small cost on the smaller floors.**
+- The end-state replay shows that short horizons leave a little more lateness for the hour after the window. At H
+  3,600 s the extra is +2.43 [+1.43, +3.50] at m15 and +0.67 [+0.14, +1.34] at m50.
+- On B2's floor the 1 h horizon ties the full one in the window (+0.23 [−1.78, +2.31]). It is slightly worse once
+  the next hour is counted: +2.66 [−0.03, +5.49].
+
+**How the outcome table applies (§19).**
+- **H1 passes only at 3,600 s, so the second row applies.** The lever is modest: a 1 h horizon needs about a third of
+  the full horizon's compute at D1 60 s.
+  - Its row also says the horizon matters below about one regime block. The data point instead to the due-date
+    allowance, above.
+- **H2 fails:** on 15-50 machines, keep the look-ahead and re-plan less often rather than cut the horizon below an
+  hour.
+- **m100 sits outside the table.** There a shorter horizon is better at every compute level the arm covered.
+
+**What it means for paper C.**
+- **The guidance gains its horizon part:** re-plan as often as compute allows, looking about an hour ahead.
+  - That is about 10 p̄, past a new job's due-date allowance.
+  - At D1 60 s it keeps 94-98% of the full-horizon gain on 15-50 machines, and 148% at 100, for about a third of the
+    compute.
+  - With 7a's timings, a 1 h re-plan at the window start takes 28 s on one local core at 200 machines. So with this
+    horizon compute does not bind at D1 60 s up to 200 machines.
+- **Do not shorten the horizon below the due-date allowance to re-plan more often.**
+  - At equal compute, a 30 min horizon at 60 s loses about 6 points to the full horizon at about 6.4 min on 15-50
+    machines.
+  - Between a 1 h horizon at 60 s and the full horizon at about 3.3 min, it is a tie there.
+  - The rarer the re-plans, the longer the horizon must be (56-73% at D1 300 s).
+- **On the 100-machine floor a 1 h horizon is both cheaper and better than the full one** (+6.6 against +4.5 points).
+  The effect survives the end-state check. Rolling every candidate out to the window end is the wrong model there.
+- **The negative result of §18 stands.** It was measured on full-horizon curves, and the interval sensitivity at m100
+  is unchanged under the 1 h horizon (75% against 77% at D1 300 s).
+
+**What it means for axes 4-5.** They are not planned: the user decided on 11-16 that the twin-only axes end with axis
+7 unless they ask for more. If they run later, §19's second row keeps the full horizon, and 7c's latency factor
+applies. The 1 h horizon would cut their cost by about two thirds, with B2's after-window caveat above.
+
+**Open (not proposed for a run).** Where the m100 gain peaks between 1 and 6 h would need H 7,200 s at m100 only: 80
+tasks, about 74 core-h locally. It matters only if paper C states a large-floor horizon curve.
+
 ## Files
 
 | file | what |
@@ -1975,6 +2114,7 @@ S is the simulated seconds one core rolls out per wall second: 6 forks × 6 h ov
 | `fit_checks.py`, `fit_checks.out` | §18 remarks: F3 against its line over the resamples, the held-out misses per model, the size slope with upper bounds censored or taken as exact, the kept share beyond Δ* |
 | `run7.py` | axis 7 harness (§19): run.py's planner with latency `+lat`, shifted lattice `+off`, rollout horizon `+h` and parallel forks `+par`; `run7.py <variant> <seed> [root]`, `run7.py time <level> <seed> [P ...]` (single re-plan wall times), `run7.py compare <a> <b>` (the regression fields) |
 | `analyze7.py`, `launch7.sh` | axis 7 (§19): F7a, C7, H1, H2 and the reported items → `analysis7.out` (`frontier` for F7a alone, `extension` for the floors needing H 7,200 s); the 7b launcher (lab `rq2-replan-axes-horizon`: base tasks, then the extension rule, then `out7/DONE`) |
+| `axis7_checks.py`, `axis7_checks.out` | §21 remarks: per-seed H against the full horizon at D1 60 s, the replay check (stored schedules on a fresh twin, no forks), and the end state (each schedule replayed with the window extended by an hour under MDD-PTECT: spill-over tardiness, jobs in system and overdue) |
 | `frontier7.out` | §20: F7a, the real-time interval per condition and per floor (`analyze7.py frontier`, 11-10) |
 | `out7/`, `analysis7.out`, `tasks_horizon*.txt` | 7b's task outputs `out7/<level>-d<D1>+h<H>/s<seed>.json` and `out7/DONE`, its analysis, and the task lists of the last launch (written by the lab run) |
 | `dryrun7/fix1113/` | 11-13 checks of `run7.py`'s real-time guard fix (§19): `run_checks.sh` → `out7/`, `tasks.out`; `compare_checks.py` → `checks.out` (A-D all PASS) |

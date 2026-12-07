@@ -28,4 +28,7 @@ move them to `linux_server_archive/notes/linux_server_resume_1028/` when landing
   - V2: at 1 AGV the twin built from snapshot j reproduces snapshot j + 1 in 927 / 927 intervals.
   - V4: delivery order in every run.
   - V6: one planner-driven B2 episode completes.
-- Not glibc-patched (local use only; the twin sync runs locally, no cluster copy).
+- Not glibc-patched here (local use).
+- **Cluster copy (11-29):** synced to `~/capstone/linux_server` with `slurm/sync_to_rit.sh`, which glibc-patches UnityPlayer.so there (md5 96234e9d, the same as the resume player's patched file).
+  - For `eval-gp-unity-fam`'s cluster rerun.
+  - The resume player it replaced on the cluster is kept in `~/capstone/linux_server_archive/linux_server_resume_1028`; its notes are in `.../notes/linux_server_resume_1028/`.
