@@ -1,0 +1,5 @@
+<map id="Assets.Scripts.Simulation.RewardMetricsSensorComponent" name="Assets.Scripts.Simulation.RewardMetricsSensorComponent">
+<area shape="rect" id="Node000001" title="Registers RewardMetricsSensor with the agent. Added at runtime by SchedulingAgent...." alt="" coords="5,81,243,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="54,5,194,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,47,126,81,122,79,122,51"/>
+</map>

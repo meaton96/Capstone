@@ -1,0 +1,9 @@
+<map id="Assets.Scripts.Simulation.AGV.AGVPool" name="Assets.Scripts.Simulation.AGV.AGVPool">
+<area shape="rect" id="Node000001" title="Manages the lifecycle and retrieval of the AGV fleet." alt="" coords="5,200,196,245"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="34,5,157,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,48,103,200,97,200,93,50"/>
+<area shape="rect" id="Node000003" href="$classAssets_1_1Scripts_1_1Simulation_1_1AGV_1_1AGVPool.html" title="Manages the lifecycle and retrieval of the AGV fleet." alt="" coords="116,82,306,127"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="126,39,184,81,178,83,125,45"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="182,138,123,201,119,197,177,139"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="322,96,333,105,325,112,307,115,306,110,323,107,328,105,321,102"/>
+</map>

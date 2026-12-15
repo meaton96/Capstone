@@ -1,0 +1,5 @@
+<map id="env.models.encoder.MLPEncoder" name="env.models.encoder.MLPEncoder">
+<area shape="rect" id="Node000001" title="Simple two&#45;layer MLP encoder for vector inputs." alt="" coords="5,81,240,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="78,5,167,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,47,125,82,120,79,121,51"/>
+</map>

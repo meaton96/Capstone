@@ -1,0 +1,73 @@
+eval-gp-unity analysis: window tardiness, Unity (player -pyrules for the GP rules), test seeds 0-39; % vs the reference, 95% seed-bootstrap CI, better/worse, Wilcoxon p
+player(s): 5166fff3f2eada7ac7885e548338c6e8; tasks done 94 / 94 started
+
+== Checks
+  K1  GP expression of MDD-PTECT (Python) = C# MDD-PTECT, base seeds 0-9: 10 / 10 -> PASS
+  K2  tight: C# MDD-PTECT here = the s3 rows' MDD-PTECT (earlier Unity runs, s3 tasks) on 40 / 40 seeds (this run has 40 / 40) -> PASS
+  K2  base: C# MDD-PTECT here = the s3 rows' MDD-PTECT (earlier Unity runs, s3 tasks) on 40 / 40 seeds (this run has 40 / 40) -> PASS
+  K2  loose: C# MDD-PTECT here = the s3 rows' MDD-PTECT (earlier Unity runs, s3 tasks) on 40 / 40 seeds (this run has 40 / 40) -> PASS
+  K3  every Python-rule task picked in Python: 50 / 50 -> PASS
+  K4  no deadlock / time-out / tick-error episode: PASS
+
+== Per condition (Unity, then twin on the same seeds)
+-- tight (C# MDD-PTECT in Unity 245.5 k job-s per instance)
+  final policy cmix s3 vs MDD-PTECT, Unity             -0.96 [-2.86, +0.77] 20/18 p 0.37 (n 40)
+  final policy cmix s3 vs MDD-PTECT, twin              -1.13 [-2.95, +0.80] 28/12 p 0.019 (n 40)
+  seeded pick (b2-seed run 1) vs MDD-PTECT, Unity      -6.23 [-7.63, -4.66] 31/9 p 2e-06 (n 40)
+  seeded pick (b2-seed run 1) vs MDD-PTECT, twin       -5.55 [-7.27, -4.02] 36/4 p 2.1e-08 (n 40)
+  seeded pick (b2-seed run 1) vs cmix s3, Unity        -5.33 [-7.04, -3.40] 31/9 p 7.7e-05 (n 40)
+  seeded pick (b2-seed run 1) vs cmix s3, twin         -4.46 [-6.86, -2.20] 29/11 p 0.0008 (n 40)
+  b2 pick (b2 run 4) vs MDD-PTECT, Unity               -4.84 [-7.10, -2.60] 30/10 p 0.0001 (n 40)
+  b2 pick (b2 run 4) vs MDD-PTECT, twin                -3.05 [-5.01, -1.30] 30/10 p 0.00045 (n 40)
+  b2 pick (b2 run 4) vs cmix s3, Unity                 -3.92 [-5.28, -2.55] 31/9 p 1.5e-05 (n 40)
+  b2 pick (b2 run 4) vs cmix s3, twin                  -1.94 [-4.05, +0.09] 24/16 p 0.11 (n 40)
+-- base (C# MDD-PTECT in Unity 147.4 k job-s per instance)
+  final policy cmix s3 vs MDD-PTECT, Unity             +0.50 [-2.54, +3.62] 24/16 p 0.65 (n 40)
+  final policy cmix s3 vs MDD-PTECT, twin              -1.71 [-3.95, +0.41] 24/16 p 0.18 (n 40)
+  seeded pick (b2-seed run 1) vs MDD-PTECT, Unity      -5.42 [-7.77, -2.60] 26/14 p 0.0028 (n 40)
+  seeded pick (b2-seed run 1) vs MDD-PTECT, twin       -5.92 [-8.28, -3.40] 29/11 p 0.00051 (n 40)
+  seeded pick (b2-seed run 1) vs cmix s3, Unity        -5.89 [-8.46, -3.16] 24/16 p 0.0037 (n 40)
+  seeded pick (b2-seed run 1) vs cmix s3, twin         -4.28 [-6.84, -1.28] 25/15 p 0.02 (n 40)
+  b2 pick (b2 run 4) vs MDD-PTECT, Unity               -1.22 [-3.57, +1.42] 24/16 p 0.26 (n 40)
+  b2 pick (b2 run 4) vs MDD-PTECT, twin                -4.02 [-6.56, -1.41] 28/12 p 0.00064 (n 40)
+  b2 pick (b2 run 4) vs cmix s3, Unity                 -1.71 [-4.15, +0.93] 21/19 p 0.69 (n 40)
+  b2 pick (b2 run 4) vs cmix s3, twin                  -2.35 [-4.85, +0.18] 24/16 p 0.11 (n 40)
+-- loose (C# MDD-PTECT in Unity 70.3 k job-s per instance)
+  final policy cmix s3 vs MDD-PTECT, Unity             -2.83 [-5.85, -0.18] 26/14 p 0.051 (n 40)
+  final policy cmix s3 vs MDD-PTECT, twin              -6.71 [-12.10, -2.43] 31/9 p 0.00026 (n 40)
+  seeded pick (b2-seed run 1) vs MDD-PTECT, Unity      -10.57 [-13.86, -7.70] 28/12 p 3.8e-05 (n 40)
+  seeded pick (b2-seed run 1) vs MDD-PTECT, twin       -10.38 [-14.58, -6.22] 25/15 p 0.00094 (n 40)
+  seeded pick (b2-seed run 1) vs cmix s3, Unity        -7.96 [-11.46, -3.96] 19/21 p 0.031 (n 40)
+  seeded pick (b2-seed run 1) vs cmix s3, twin         -3.93 [-8.80, +1.82] 17/23 p 0.82 (n 40)
+  b2 pick (b2 run 4) vs MDD-PTECT, Unity               -5.75 [-9.73, -2.78] 30/10 p 0.00064 (n 40)
+  b2 pick (b2 run 4) vs MDD-PTECT, twin                -7.59 [-14.04, -2.06] 30/10 p 0.00032 (n 40)
+  b2 pick (b2 run 4) vs cmix s3, Unity                 -3.00 [-6.54, +0.20] 20/20 p 0.32 (n 40)
+  b2 pick (b2 run 4) vs cmix s3, twin                  -0.94 [-5.26, +3.65] 17/23 p 0.93 (n 40)
+
+== Criteria (README, pre-declared 2026-11-17; the seeded pick is the primary arm)
+-- seeded pick (b2-seed run 1)
+  U1  base c, vs C# MDD-PTECT in Unity: -5.42 [-7.77, -2.60] 26/14 p 0.0028 (n 40) -> PASS
+      tight c (reported): -6.23 [-7.63, -4.66] 31/9 p 2e-06 (n 40) -> GP better
+      loose c (reported): -10.57 [-13.86, -7.70] 28/12 p 3.8e-05 (n 40) -> GP better
+  U2  tight c, vs cmix s3 in Unity: -5.33 [-7.04, -3.40] 31/9 p 7.7e-05 (n 40) -> GP better
+  U2  base c, vs cmix s3 in Unity: -5.89 [-8.46, -3.16] 24/16 p 0.0037 (n 40) -> GP better
+  U2  loose c, vs cmix s3 in Unity: -7.96 [-11.46, -3.96] 19/21 p 0.031 (n 40) -> GP better
+  U3  tight c, vs MDD-PTECT: Unity -6.23% vs twin -5.55% (n 40); Unity - twin -0.69 [-2.61, +1.48]; kept 1.12 of the twin gain
+      vs cmix s3: Unity -5.33% vs twin -4.46%; Unity - twin -0.86 [-2.77, +1.11]
+  U3  base c, vs MDD-PTECT: Unity -5.42% vs twin -5.92% (n 40); Unity - twin +0.50 [-2.13, +3.33]; kept 0.92 of the twin gain -> holds (at least half kept)
+      vs cmix s3: Unity -5.89% vs twin -4.28%; Unity - twin -1.61 [-3.96, +0.96]
+  U3  loose c, vs MDD-PTECT: Unity -10.57% vs twin -10.38% (n 40); Unity - twin -0.19 [-5.32, +5.11]; kept 1.02 of the twin gain
+      vs cmix s3: Unity -7.96% vs twin -3.93%; Unity - twin -4.03 [-10.85, +3.20]
+-- b2 pick (b2 run 4)
+  U1  base c, vs C# MDD-PTECT in Unity: -1.22 [-3.57, +1.42] 24/16 p 0.26 (n 40) -> FAIL
+      tight c (reported): -4.84 [-7.10, -2.60] 30/10 p 0.0001 (n 40) -> GP better
+      loose c (reported): -5.75 [-9.73, -2.78] 30/10 p 0.00064 (n 40) -> GP better
+  U2  tight c, vs cmix s3 in Unity: -3.92 [-5.28, -2.55] 31/9 p 1.5e-05 (n 40) -> GP better
+  U2  base c, vs cmix s3 in Unity: -1.71 [-4.15, +0.93] 21/19 p 0.69 (n 40) -> parity
+  U2  loose c, vs cmix s3 in Unity: -3.00 [-6.54, +0.20] 20/20 p 0.32 (n 40) -> parity
+  U3  tight c, vs MDD-PTECT: Unity -4.84% vs twin -3.05% (n 40); Unity - twin -1.79 [-4.74, +1.20]; kept 1.59 of the twin gain
+      vs cmix s3: Unity -3.92% vs twin -1.94%; Unity - twin -1.98 [-4.09, +0.23]
+  U3  base c, vs MDD-PTECT: Unity -1.22% vs twin -4.02% (n 40); Unity - twin +2.80 [-0.58, +6.12]; kept 0.30 of the twin gain -> does not hold
+      vs cmix s3: Unity -1.71% vs twin -2.35%; Unity - twin +0.64 [-2.65, +3.76]
+  U3  loose c, vs MDD-PTECT: Unity -5.75% vs twin -7.59% (n 40); Unity - twin +1.84 [-3.58, +8.21]; kept 0.76 of the twin gain
+      vs cmix s3: Unity -3.00% vs twin -0.94%; Unity - twin -2.06 [-7.67, +2.65]

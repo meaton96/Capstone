@@ -1,0 +1,13 @@
+<map id="Assets.Scripts.Simulation.FactoryOrchestrator" name="Assets.Scripts.Simulation.FactoryOrchestrator">
+<area shape="rect" id="Node000001" title="Central orchestrator for the factory simulation. Manages episode lifecycle, coordinates machine/AGV/j..." alt="" coords="753,84,943,128"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,40,129,68"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,35,244,19,368,7,505,4,575,9,642,20,687,31,731,47,807,83,802,83,729,52,686,36,641,25,574,15,505,10,369,12,244,25,145,41"/>
+<area shape="rect" id="Node000003" href="$classAssets_1_1Scripts_1_1Simulation_1_1FactoryOrchestrator.html" title="Central orchestrator for the factory simulation. Manages episode lifecycle, coordinates machine/AGV/j..." alt="" coords="451,84,642,128"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="144,53,277,61,428,77,454,83,448,84,427,82,276,66,144,59"/>
+<area shape="rect" id="Node000004" href="$classAssets_1_1Scripts_1_1Simulation_1_1Jobs_1_1JobStore.html" title="Central repository for all active JobData instances in the simulation." alt="" coords="178,92,368,136"/>
+<area shape="poly" id="edge6_Node000004_Node000002" title=" " alt="" coords="132,70,197,90,192,92,132,75"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="657,103,755,106,749,106,657,109"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="523,66,531,60,546,57,561,59,570,65,574,74,573,85,569,81,569,75,566,69,559,64,547,62,533,65,525,71"/>
+<area shape="poly" id="edge7_Node000001_Node000004" title=" " alt="" coords="352,139,401,153,452,163,546,172,641,163,716,147,782,130,787,129,717,153,642,168,546,177,451,168,400,158,351,144"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="384,108,453,109,448,109,384,114"/>
+</map>

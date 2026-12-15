@@ -1,0 +1,5 @@
+<map id="Assets.Scripts.Simulation.Machines.PhysicalMachine" name="Assets.Scripts.Simulation.Machines.PhysicalMachine">
+<area shape="rect" id="Node000001" title="Represents a physical processing unit within the factory simulation." alt="" coords="5,81,202,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="42,5,165,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,47,106,81,101,79,102,51"/>
+</map>

@@ -1,0 +1,3254 @@
+{
+  "schema": "des_floor/1",
+  "instance": "randomized",
+  "layout": "G",
+  "agv_count": 7,
+  "tile_count": 1,
+  "agvs_pooled": false,
+  "parking_method": "lane",
+  "routing_trigger": "onTransport",
+  "reservation_protocol": "releasePrevious",
+  "fixed_dt": 0.0199999921,
+  "pre_dispatch_lead": 15,
+  "obs": {
+    "grid_centre": [
+      -0.75,
+      0.75
+    ],
+    "grid_half": [
+      13.25,
+      28.0
+    ],
+    "floor_size": [
+      26.5,
+      56.0
+    ]
+  },
+  "parking_bayed": true,
+  "agv": {
+    "speed": 3.5,
+    "turn_speed": 120.0,
+    "path_turn_threshold": 5.0,
+    "alignment_threshold": 3.0,
+    "waypoint_arrival_dist": 0.4,
+    "dock_arrival_dist": 0.3,
+    "handshake": 1.5
+  },
+  "zones": [
+    {
+      "id": 0,
+      "name": "RowAisle0_Dock0_N",
+      "centre": [
+        -9.0,
+        12.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        45
+      ],
+      "up": [
+        1
+      ],
+      "docks": []
+    },
+    {
+      "id": 1,
+      "name": "RowAisle0_Transit0_N",
+      "centre": [
+        -6.0,
+        12.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        0
+      ],
+      "up": [
+        2
+      ],
+      "docks": []
+    },
+    {
+      "id": 2,
+      "name": "RowAisle0_Dock1_N",
+      "centre": [
+        -3.0,
+        12.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        1
+      ],
+      "up": [
+        3
+      ],
+      "docks": []
+    },
+    {
+      "id": 3,
+      "name": "RowAisle0_Transit1_N",
+      "centre": [
+        0.0,
+        12.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        2
+      ],
+      "up": [
+        4
+      ],
+      "docks": []
+    },
+    {
+      "id": 4,
+      "name": "RowAisle0_Dock2_N",
+      "centre": [
+        3.0,
+        12.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        3
+      ],
+      "up": [
+        5
+      ],
+      "docks": []
+    },
+    {
+      "id": 5,
+      "name": "RowAisle0_Transit2_N",
+      "centre": [
+        6.0,
+        12.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        4
+      ],
+      "up": [
+        6
+      ],
+      "docks": []
+    },
+    {
+      "id": 6,
+      "name": "RowAisle0_Dock3_N",
+      "centre": [
+        9.0,
+        12.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        5
+      ],
+      "up": [
+        60
+      ],
+      "docks": []
+    },
+    {
+      "id": 7,
+      "name": "RowAisle1_Dock0_N",
+      "centre": [
+        -9.0,
+        1.5
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        49
+      ],
+      "up": [
+        8
+      ],
+      "docks": []
+    },
+    {
+      "id": 8,
+      "name": "RowAisle1_Transit0_N",
+      "centre": [
+        -6.0,
+        1.5
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        7
+      ],
+      "up": [
+        9
+      ],
+      "docks": []
+    },
+    {
+      "id": 9,
+      "name": "RowAisle1_Dock1_N",
+      "centre": [
+        -3.0,
+        1.5
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        8
+      ],
+      "up": [
+        10
+      ],
+      "docks": []
+    },
+    {
+      "id": 10,
+      "name": "RowAisle1_Transit1_N",
+      "centre": [
+        0.0,
+        1.5
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        9
+      ],
+      "up": [
+        11
+      ],
+      "docks": []
+    },
+    {
+      "id": 11,
+      "name": "RowAisle1_Dock2_N",
+      "centre": [
+        3.0,
+        1.5
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        10
+      ],
+      "up": [
+        12
+      ],
+      "docks": []
+    },
+    {
+      "id": 12,
+      "name": "RowAisle1_Transit2_N",
+      "centre": [
+        6.0,
+        1.5
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        11
+      ],
+      "up": [
+        13
+      ],
+      "docks": []
+    },
+    {
+      "id": 13,
+      "name": "RowAisle1_Dock3_N",
+      "centre": [
+        9.0,
+        1.5
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        12
+      ],
+      "up": [
+        64
+      ],
+      "docks": []
+    },
+    {
+      "id": 14,
+      "name": "RowAisle2_Dock0_N",
+      "centre": [
+        -9.0,
+        -9.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        53
+      ],
+      "up": [
+        15
+      ],
+      "docks": []
+    },
+    {
+      "id": 15,
+      "name": "RowAisle2_Transit0_N",
+      "centre": [
+        -6.0,
+        -9.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        14
+      ],
+      "up": [
+        16
+      ],
+      "docks": []
+    },
+    {
+      "id": 16,
+      "name": "RowAisle2_Dock1_N",
+      "centre": [
+        -3.0,
+        -9.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        15
+      ],
+      "up": [
+        17
+      ],
+      "docks": []
+    },
+    {
+      "id": 17,
+      "name": "RowAisle2_Transit1_N",
+      "centre": [
+        0.0,
+        -9.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        16
+      ],
+      "up": [
+        18
+      ],
+      "docks": []
+    },
+    {
+      "id": 18,
+      "name": "RowAisle2_Dock2_N",
+      "centre": [
+        3.0,
+        -9.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        17
+      ],
+      "up": [
+        19
+      ],
+      "docks": []
+    },
+    {
+      "id": 19,
+      "name": "RowAisle2_Transit2_N",
+      "centre": [
+        6.0,
+        -9.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        18
+      ],
+      "up": [
+        20
+      ],
+      "docks": []
+    },
+    {
+      "id": 20,
+      "name": "RowAisle2_Dock3_N",
+      "centre": [
+        9.0,
+        -9.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        19
+      ],
+      "up": [
+        68
+      ],
+      "docks": []
+    },
+    {
+      "id": 21,
+      "name": "RowAisle0_Dock0_S",
+      "centre": [
+        -9.0,
+        9.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        22
+      ],
+      "up": [
+        45
+      ],
+      "docks": [
+        {
+          "key": 4,
+          "approach": [
+            -9.0,
+            9.0
+          ],
+          "handshake": [
+            -9.0,
+            7.5
+          ],
+          "facing": [
+            0.0,
+            -1.0
+          ],
+          "pickup": true
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "RowAisle0_Transit0_S",
+      "centre": [
+        -6.0,
+        9.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        23
+      ],
+      "up": [
+        21
+      ],
+      "docks": []
+    },
+    {
+      "id": 23,
+      "name": "RowAisle0_Dock1_S",
+      "centre": [
+        -3.0,
+        9.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        24
+      ],
+      "up": [
+        22
+      ],
+      "docks": [
+        {
+          "key": 5,
+          "approach": [
+            -3.0,
+            9.0
+          ],
+          "handshake": [
+            -3.0,
+            7.5
+          ],
+          "facing": [
+            0.0,
+            -1.0
+          ],
+          "pickup": true
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "RowAisle0_Transit1_S",
+      "centre": [
+        0.0,
+        9.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        25
+      ],
+      "up": [
+        23
+      ],
+      "docks": []
+    },
+    {
+      "id": 25,
+      "name": "RowAisle0_Dock2_S",
+      "centre": [
+        3.0,
+        9.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        26
+      ],
+      "up": [
+        24
+      ],
+      "docks": [
+        {
+          "key": 6,
+          "approach": [
+            3.0,
+            9.0
+          ],
+          "handshake": [
+            3.0,
+            7.5
+          ],
+          "facing": [
+            0.0,
+            -1.0
+          ],
+          "pickup": true
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "RowAisle0_Transit2_S",
+      "centre": [
+        6.0,
+        9.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        27
+      ],
+      "up": [
+        25
+      ],
+      "docks": []
+    },
+    {
+      "id": 27,
+      "name": "RowAisle0_Dock3_S",
+      "centre": [
+        9.0,
+        9.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        60
+      ],
+      "up": [
+        26
+      ],
+      "docks": [
+        {
+          "key": 7,
+          "approach": [
+            9.0,
+            9.0
+          ],
+          "handshake": [
+            9.0,
+            7.5
+          ],
+          "facing": [
+            0.0,
+            -1.0
+          ],
+          "pickup": true
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "RowAisle1_Dock0_S",
+      "centre": [
+        -9.0,
+        -1.5
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        29
+      ],
+      "up": [
+        49
+      ],
+      "docks": [
+        {
+          "key": 8,
+          "approach": [
+            -9.0,
+            -1.5
+          ],
+          "handshake": [
+            -9.0,
+            -3.0
+          ],
+          "facing": [
+            0.0,
+            -1.0
+          ],
+          "pickup": true
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "RowAisle1_Transit0_S",
+      "centre": [
+        -6.0,
+        -1.5
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        30
+      ],
+      "up": [
+        28
+      ],
+      "docks": []
+    },
+    {
+      "id": 30,
+      "name": "RowAisle1_Dock1_S",
+      "centre": [
+        -3.0,
+        -1.5
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        31
+      ],
+      "up": [
+        29
+      ],
+      "docks": [
+        {
+          "key": 9,
+          "approach": [
+            -3.0,
+            -1.5
+          ],
+          "handshake": [
+            -3.0,
+            -3.0
+          ],
+          "facing": [
+            0.0,
+            -1.0
+          ],
+          "pickup": true
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": "RowAisle1_Transit1_S",
+      "centre": [
+        0.0,
+        -1.5
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        32
+      ],
+      "up": [
+        30
+      ],
+      "docks": []
+    },
+    {
+      "id": 32,
+      "name": "RowAisle1_Dock2_S",
+      "centre": [
+        3.0,
+        -1.5
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        33
+      ],
+      "up": [
+        31
+      ],
+      "docks": [
+        {
+          "key": 10,
+          "approach": [
+            3.0,
+            -1.5
+          ],
+          "handshake": [
+            3.0,
+            -3.0
+          ],
+          "facing": [
+            0.0,
+            -1.0
+          ],
+          "pickup": true
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "name": "RowAisle1_Transit2_S",
+      "centre": [
+        6.0,
+        -1.5
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        34
+      ],
+      "up": [
+        32
+      ],
+      "docks": []
+    },
+    {
+      "id": 34,
+      "name": "RowAisle1_Dock3_S",
+      "centre": [
+        9.0,
+        -1.5
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        64
+      ],
+      "up": [
+        33
+      ],
+      "docks": [
+        {
+          "key": 11,
+          "approach": [
+            9.0,
+            -1.5
+          ],
+          "handshake": [
+            9.0,
+            -3.0
+          ],
+          "facing": [
+            0.0,
+            -1.0
+          ],
+          "pickup": true
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "name": "RowAisle2_Dock0_S",
+      "centre": [
+        -9.0,
+        -12.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        36
+      ],
+      "up": [
+        53
+      ],
+      "docks": [
+        {
+          "key": 12,
+          "approach": [
+            -9.0,
+            -12.0
+          ],
+          "handshake": [
+            -9.0,
+            -13.5
+          ],
+          "facing": [
+            0.0,
+            -1.0
+          ],
+          "pickup": true
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "name": "RowAisle2_Transit0_S",
+      "centre": [
+        -6.0,
+        -12.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        37
+      ],
+      "up": [
+        35
+      ],
+      "docks": []
+    },
+    {
+      "id": 37,
+      "name": "RowAisle2_Dock1_S",
+      "centre": [
+        -3.0,
+        -12.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        38
+      ],
+      "up": [
+        36
+      ],
+      "docks": [
+        {
+          "key": 13,
+          "approach": [
+            -3.0,
+            -12.0
+          ],
+          "handshake": [
+            -3.0,
+            -13.5
+          ],
+          "facing": [
+            0.0,
+            -1.0
+          ],
+          "pickup": true
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "name": "RowAisle2_Transit1_S",
+      "centre": [
+        0.0,
+        -12.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        39
+      ],
+      "up": [
+        37
+      ],
+      "docks": []
+    },
+    {
+      "id": 39,
+      "name": "RowAisle2_Dock2_S",
+      "centre": [
+        3.0,
+        -12.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        40
+      ],
+      "up": [
+        38
+      ],
+      "docks": [
+        {
+          "key": 14,
+          "approach": [
+            3.0,
+            -12.0
+          ],
+          "handshake": [
+            3.0,
+            -13.5
+          ],
+          "facing": [
+            0.0,
+            -1.0
+          ],
+          "pickup": true
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "name": "RowAisle2_Transit2_S",
+      "centre": [
+        6.0,
+        -12.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        41
+      ],
+      "up": [
+        39
+      ],
+      "docks": []
+    },
+    {
+      "id": 41,
+      "name": "RowAisle2_Dock3_S",
+      "centre": [
+        9.0,
+        -12.0
+      ],
+      "size": [
+        3.0,
+        3.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        68
+      ],
+      "up": [
+        40
+      ],
+      "docks": []
+    },
+    {
+      "id": 42,
+      "name": "LeftVert_TopConn",
+      "centre": [
+        -11.5,
+        18.5
+      ],
+      "size": [
+        3.5,
+        4.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        72
+      ],
+      "up": [
+        43
+      ],
+      "docks": [
+        {
+          "key": -1,
+          "approach": [
+            -11.5,
+            18.5
+          ],
+          "handshake": [
+            -11.5,
+            20.0
+          ],
+          "facing": [
+            0.0,
+            1.0
+          ],
+          "pickup": true
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "name": "LeftVert_Gap0_1",
+      "centre": [
+        -11.5,
+        15.8333
+      ],
+      "size": [
+        3.5,
+        2.6667
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        42
+      ],
+      "up": [
+        44
+      ],
+      "docks": []
+    },
+    {
+      "id": 44,
+      "name": "LeftVert_Gap0_2",
+      "centre": [
+        -11.5,
+        13.1667
+      ],
+      "size": [
+        3.5,
+        2.6667
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        43
+      ],
+      "up": [
+        45
+      ],
+      "docks": []
+    },
+    {
+      "id": 45,
+      "name": "LeftVert_Row0",
+      "centre": [
+        -11.5,
+        10.5
+      ],
+      "size": [
+        3.5,
+        2.625
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        44,
+        21
+      ],
+      "up": [
+        46,
+        0
+      ],
+      "docks": []
+    },
+    {
+      "id": 46,
+      "name": "LeftVert_Gap1_1",
+      "centre": [
+        -11.5,
+        7.875
+      ],
+      "size": [
+        3.5,
+        2.625
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        45
+      ],
+      "up": [
+        47
+      ],
+      "docks": []
+    },
+    {
+      "id": 47,
+      "name": "LeftVert_Gap1_2",
+      "centre": [
+        -11.5,
+        5.25
+      ],
+      "size": [
+        3.5,
+        2.625
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        46
+      ],
+      "up": [
+        48
+      ],
+      "docks": []
+    },
+    {
+      "id": 48,
+      "name": "LeftVert_Gap1_3",
+      "centre": [
+        -11.5,
+        2.625
+      ],
+      "size": [
+        3.5,
+        2.625
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        47
+      ],
+      "up": [
+        49
+      ],
+      "docks": []
+    },
+    {
+      "id": 49,
+      "name": "LeftVert_Row1",
+      "centre": [
+        -11.5,
+        0.0
+      ],
+      "size": [
+        3.5,
+        2.625
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        48,
+        28
+      ],
+      "up": [
+        50,
+        7
+      ],
+      "docks": []
+    },
+    {
+      "id": 50,
+      "name": "LeftVert_Gap2_1",
+      "centre": [
+        -11.5,
+        -2.625
+      ],
+      "size": [
+        3.5,
+        2.625
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        49
+      ],
+      "up": [
+        51
+      ],
+      "docks": []
+    },
+    {
+      "id": 51,
+      "name": "LeftVert_Gap2_2",
+      "centre": [
+        -11.5,
+        -5.25
+      ],
+      "size": [
+        3.5,
+        2.625
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        50
+      ],
+      "up": [
+        52
+      ],
+      "docks": []
+    },
+    {
+      "id": 52,
+      "name": "LeftVert_Gap2_3",
+      "centre": [
+        -11.5,
+        -7.875
+      ],
+      "size": [
+        3.5,
+        2.625
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        51
+      ],
+      "up": [
+        53
+      ],
+      "docks": []
+    },
+    {
+      "id": 53,
+      "name": "LeftVert_Row2",
+      "centre": [
+        -11.5,
+        -10.5
+      ],
+      "size": [
+        3.5,
+        2.625
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        52,
+        35
+      ],
+      "up": [
+        54,
+        14
+      ],
+      "docks": []
+    },
+    {
+      "id": 54,
+      "name": "LeftVert_Gap3_1",
+      "centre": [
+        -11.5,
+        -13.1667
+      ],
+      "size": [
+        3.5,
+        2.6667
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        53
+      ],
+      "up": [
+        55
+      ],
+      "docks": []
+    },
+    {
+      "id": 55,
+      "name": "LeftVert_Gap3_2",
+      "centre": [
+        -11.5,
+        -15.8333
+      ],
+      "size": [
+        3.5,
+        2.6667
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        54
+      ],
+      "up": [
+        56
+      ],
+      "docks": []
+    },
+    {
+      "id": 56,
+      "name": "LeftVert_BotConn",
+      "centre": [
+        -11.5,
+        -18.5
+      ],
+      "size": [
+        3.5,
+        4.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        55
+      ],
+      "up": [
+        79,
+        95
+      ],
+      "docks": []
+    },
+    {
+      "id": 57,
+      "name": "RightVert_TopConn",
+      "centre": [
+        11.5,
+        18.5
+      ],
+      "size": [
+        3.5,
+        4.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        58
+      ],
+      "up": [
+        78
+      ],
+      "docks": []
+    },
+    {
+      "id": 58,
+      "name": "RightVert_Gap0_1",
+      "centre": [
+        11.5,
+        15.8333
+      ],
+      "size": [
+        3.5,
+        2.6667
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        59
+      ],
+      "up": [
+        57
+      ],
+      "docks": []
+    },
+    {
+      "id": 59,
+      "name": "RightVert_Gap0_2",
+      "centre": [
+        11.5,
+        13.1667
+      ],
+      "size": [
+        3.5,
+        2.6667
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        60
+      ],
+      "up": [
+        58
+      ],
+      "docks": []
+    },
+    {
+      "id": 60,
+      "name": "RightVert_Row0",
+      "centre": [
+        11.5,
+        10.5
+      ],
+      "size": [
+        3.5,
+        2.625
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        61,
+        6
+      ],
+      "up": [
+        59,
+        27
+      ],
+      "docks": []
+    },
+    {
+      "id": 61,
+      "name": "RightVert_Gap1_1",
+      "centre": [
+        11.5,
+        7.875
+      ],
+      "size": [
+        3.5,
+        2.625
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        62
+      ],
+      "up": [
+        60
+      ],
+      "docks": []
+    },
+    {
+      "id": 62,
+      "name": "RightVert_Gap1_2",
+      "centre": [
+        11.5,
+        5.25
+      ],
+      "size": [
+        3.5,
+        2.625
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        63
+      ],
+      "up": [
+        61
+      ],
+      "docks": []
+    },
+    {
+      "id": 63,
+      "name": "RightVert_Gap1_3",
+      "centre": [
+        11.5,
+        2.625
+      ],
+      "size": [
+        3.5,
+        2.625
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        64
+      ],
+      "up": [
+        62
+      ],
+      "docks": []
+    },
+    {
+      "id": 64,
+      "name": "RightVert_Row1",
+      "centre": [
+        11.5,
+        0.0
+      ],
+      "size": [
+        3.5,
+        2.625
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        65,
+        13
+      ],
+      "up": [
+        63,
+        34
+      ],
+      "docks": []
+    },
+    {
+      "id": 65,
+      "name": "RightVert_Gap2_1",
+      "centre": [
+        11.5,
+        -2.625
+      ],
+      "size": [
+        3.5,
+        2.625
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        66
+      ],
+      "up": [
+        64
+      ],
+      "docks": []
+    },
+    {
+      "id": 66,
+      "name": "RightVert_Gap2_2",
+      "centre": [
+        11.5,
+        -5.25
+      ],
+      "size": [
+        3.5,
+        2.625
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        67
+      ],
+      "up": [
+        65
+      ],
+      "docks": []
+    },
+    {
+      "id": 67,
+      "name": "RightVert_Gap2_3",
+      "centre": [
+        11.5,
+        -7.875
+      ],
+      "size": [
+        3.5,
+        2.625
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        68
+      ],
+      "up": [
+        66
+      ],
+      "docks": []
+    },
+    {
+      "id": 68,
+      "name": "RightVert_Row2",
+      "centre": [
+        11.5,
+        -10.5
+      ],
+      "size": [
+        3.5,
+        2.625
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        69,
+        20
+      ],
+      "up": [
+        67,
+        41
+      ],
+      "docks": []
+    },
+    {
+      "id": 69,
+      "name": "RightVert_Gap3_1",
+      "centre": [
+        11.5,
+        -13.1667
+      ],
+      "size": [
+        3.5,
+        2.6667
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        70
+      ],
+      "up": [
+        68
+      ],
+      "docks": []
+    },
+    {
+      "id": 70,
+      "name": "RightVert_Gap3_2",
+      "centre": [
+        11.5,
+        -15.8333
+      ],
+      "size": [
+        3.5,
+        2.6667
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        71
+      ],
+      "up": [
+        69
+      ],
+      "docks": []
+    },
+    {
+      "id": 71,
+      "name": "RightVert_BotConn",
+      "centre": [
+        11.5,
+        -18.5
+      ],
+      "size": [
+        3.5,
+        4.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        85,
+        86
+      ],
+      "up": [
+        70
+      ],
+      "docks": [
+        {
+          "key": -2,
+          "approach": [
+            11.5,
+            -20.0
+          ],
+          "handshake": [
+            11.5,
+            -21.5
+          ],
+          "facing": [
+            0.0,
+            -1.0
+          ],
+          "pickup": false
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "name": "TopSpine_Dock0",
+      "centre": [
+        -9.0,
+        18.5
+      ],
+      "size": [
+        3.0,
+        4.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        73
+      ],
+      "up": [
+        42
+      ],
+      "docks": [
+        {
+          "key": 0,
+          "approach": [
+            -9.0,
+            19.5
+          ],
+          "handshake": [
+            -9.0,
+            18.0
+          ],
+          "facing": [
+            0.0,
+            -1.0
+          ],
+          "pickup": true
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "name": "TopSpine_Transit0",
+      "centre": [
+        -6.0,
+        18.5
+      ],
+      "size": [
+        3.0,
+        4.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        74
+      ],
+      "up": [
+        72
+      ],
+      "docks": []
+    },
+    {
+      "id": 74,
+      "name": "TopSpine_Dock1",
+      "centre": [
+        -3.0,
+        18.5
+      ],
+      "size": [
+        3.0,
+        4.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        75
+      ],
+      "up": [
+        73
+      ],
+      "docks": [
+        {
+          "key": 1,
+          "approach": [
+            -3.0,
+            19.5
+          ],
+          "handshake": [
+            -3.0,
+            18.0
+          ],
+          "facing": [
+            0.0,
+            -1.0
+          ],
+          "pickup": true
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "name": "TopSpine_Transit1",
+      "centre": [
+        0.0,
+        18.5
+      ],
+      "size": [
+        3.0,
+        4.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        76
+      ],
+      "up": [
+        74
+      ],
+      "docks": []
+    },
+    {
+      "id": 76,
+      "name": "TopSpine_Dock2",
+      "centre": [
+        3.0,
+        18.5
+      ],
+      "size": [
+        3.0,
+        4.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        77
+      ],
+      "up": [
+        75
+      ],
+      "docks": [
+        {
+          "key": 2,
+          "approach": [
+            3.0,
+            19.5
+          ],
+          "handshake": [
+            3.0,
+            18.0
+          ],
+          "facing": [
+            0.0,
+            -1.0
+          ],
+          "pickup": true
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "name": "TopSpine_Transit2",
+      "centre": [
+        6.0,
+        18.5
+      ],
+      "size": [
+        3.0,
+        4.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        78
+      ],
+      "up": [
+        76
+      ],
+      "docks": []
+    },
+    {
+      "id": 78,
+      "name": "TopSpine_Dock3",
+      "centre": [
+        9.0,
+        18.5
+      ],
+      "size": [
+        3.0,
+        4.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        57
+      ],
+      "up": [
+        77
+      ],
+      "docks": [
+        {
+          "key": 3,
+          "approach": [
+            9.0,
+            19.5
+          ],
+          "handshake": [
+            9.0,
+            18.0
+          ],
+          "facing": [
+            0.0,
+            -1.0
+          ],
+          "pickup": true
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "name": "BotSpine_Dock0",
+      "centre": [
+        -9.0,
+        -18.5
+      ],
+      "size": [
+        3.0,
+        4.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        56
+      ],
+      "up": [
+        80
+      ],
+      "docks": []
+    },
+    {
+      "id": 80,
+      "name": "BotSpine_Transit0",
+      "centre": [
+        -6.0,
+        -18.5
+      ],
+      "size": [
+        3.0,
+        4.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        79
+      ],
+      "up": [
+        81
+      ],
+      "docks": []
+    },
+    {
+      "id": 81,
+      "name": "BotSpine_Dock1",
+      "centre": [
+        -3.0,
+        -18.5
+      ],
+      "size": [
+        3.0,
+        4.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        80
+      ],
+      "up": [
+        82
+      ],
+      "docks": []
+    },
+    {
+      "id": 82,
+      "name": "BotSpine_Transit1",
+      "centre": [
+        0.0,
+        -18.5
+      ],
+      "size": [
+        3.0,
+        4.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        81
+      ],
+      "up": [
+        83
+      ],
+      "docks": []
+    },
+    {
+      "id": 83,
+      "name": "BotSpine_Dock2",
+      "centre": [
+        3.0,
+        -18.5
+      ],
+      "size": [
+        3.0,
+        4.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        82
+      ],
+      "up": [
+        84
+      ],
+      "docks": []
+    },
+    {
+      "id": 84,
+      "name": "BotSpine_Transit2",
+      "centre": [
+        6.0,
+        -18.5
+      ],
+      "size": [
+        3.0,
+        4.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        83
+      ],
+      "up": [
+        85
+      ],
+      "docks": []
+    },
+    {
+      "id": 85,
+      "name": "BotSpine_Dock3",
+      "centre": [
+        9.0,
+        -18.5
+      ],
+      "size": [
+        3.0,
+        4.0
+      ],
+      "capacity": 1,
+      "parking_lane": false,
+      "down": [
+        84
+      ],
+      "up": [
+        71
+      ],
+      "docks": []
+    },
+    {
+      "id": 86,
+      "name": "Lane_0",
+      "centre": [
+        11.5,
+        -24.25
+      ],
+      "size": [
+        2.5556,
+        2.5
+      ],
+      "capacity": 1,
+      "parking_lane": true,
+      "down": [
+        87
+      ],
+      "up": [
+        71
+      ],
+      "docks": []
+    },
+    {
+      "id": 87,
+      "name": "Lane_1",
+      "centre": [
+        8.9444,
+        -24.25
+      ],
+      "size": [
+        2.5556,
+        2.5
+      ],
+      "capacity": 1,
+      "parking_lane": true,
+      "down": [
+        88
+      ],
+      "up": [
+        86
+      ],
+      "docks": []
+    },
+    {
+      "id": 88,
+      "name": "Lane_2",
+      "centre": [
+        6.3889,
+        -24.25
+      ],
+      "size": [
+        2.5556,
+        2.5
+      ],
+      "capacity": 1,
+      "parking_lane": true,
+      "down": [
+        89
+      ],
+      "up": [
+        87
+      ],
+      "docks": []
+    },
+    {
+      "id": 89,
+      "name": "Lane_3",
+      "centre": [
+        3.8333,
+        -24.25
+      ],
+      "size": [
+        2.5556,
+        2.5
+      ],
+      "capacity": 1,
+      "parking_lane": true,
+      "down": [
+        90
+      ],
+      "up": [
+        88
+      ],
+      "docks": []
+    },
+    {
+      "id": 90,
+      "name": "Lane_4",
+      "centre": [
+        1.2778,
+        -24.25
+      ],
+      "size": [
+        2.5556,
+        2.5
+      ],
+      "capacity": 1,
+      "parking_lane": true,
+      "down": [
+        91
+      ],
+      "up": [
+        89
+      ],
+      "docks": []
+    },
+    {
+      "id": 91,
+      "name": "Lane_5",
+      "centre": [
+        -1.2778,
+        -24.25
+      ],
+      "size": [
+        2.5556,
+        2.5
+      ],
+      "capacity": 1,
+      "parking_lane": true,
+      "down": [
+        92,
+        102
+      ],
+      "up": [
+        90,
+        102
+      ],
+      "docks": []
+    },
+    {
+      "id": 92,
+      "name": "Lane_6",
+      "centre": [
+        -3.8333,
+        -24.25
+      ],
+      "size": [
+        2.5556,
+        2.5
+      ],
+      "capacity": 1,
+      "parking_lane": true,
+      "down": [
+        93,
+        100,
+        101
+      ],
+      "up": [
+        91,
+        100,
+        101
+      ],
+      "docks": []
+    },
+    {
+      "id": 93,
+      "name": "Lane_7",
+      "centre": [
+        -6.3889,
+        -24.25
+      ],
+      "size": [
+        2.5556,
+        2.5
+      ],
+      "capacity": 1,
+      "parking_lane": true,
+      "down": [
+        94,
+        98,
+        99
+      ],
+      "up": [
+        92,
+        98,
+        99
+      ],
+      "docks": []
+    },
+    {
+      "id": 94,
+      "name": "Lane_8",
+      "centre": [
+        -8.9444,
+        -24.25
+      ],
+      "size": [
+        2.5556,
+        2.5
+      ],
+      "capacity": 1,
+      "parking_lane": true,
+      "down": [
+        95,
+        96,
+        97
+      ],
+      "up": [
+        93,
+        96,
+        97
+      ],
+      "docks": []
+    },
+    {
+      "id": 95,
+      "name": "Lane_9",
+      "centre": [
+        -11.5,
+        -24.25
+      ],
+      "size": [
+        2.5556,
+        2.5
+      ],
+      "capacity": 1,
+      "parking_lane": true,
+      "down": [
+        56
+      ],
+      "up": [
+        94
+      ],
+      "docks": []
+    },
+    {
+      "id": 96,
+      "name": "Bay_0",
+      "centre": [
+        -8.9444,
+        -21.75
+      ],
+      "size": [
+        2.5556,
+        2.5
+      ],
+      "capacity": 1,
+      "parking_lane": true,
+      "down": [
+        94
+      ],
+      "up": [
+        94
+      ],
+      "docks": []
+    },
+    {
+      "id": 97,
+      "name": "Bay_1",
+      "centre": [
+        -8.9444,
+        -26.75
+      ],
+      "size": [
+        2.5556,
+        2.5
+      ],
+      "capacity": 1,
+      "parking_lane": true,
+      "down": [
+        94
+      ],
+      "up": [
+        94
+      ],
+      "docks": []
+    },
+    {
+      "id": 98,
+      "name": "Bay_2",
+      "centre": [
+        -6.3889,
+        -21.75
+      ],
+      "size": [
+        2.5556,
+        2.5
+      ],
+      "capacity": 1,
+      "parking_lane": true,
+      "down": [
+        93
+      ],
+      "up": [
+        93
+      ],
+      "docks": []
+    },
+    {
+      "id": 99,
+      "name": "Bay_3",
+      "centre": [
+        -6.3889,
+        -26.75
+      ],
+      "size": [
+        2.5556,
+        2.5
+      ],
+      "capacity": 1,
+      "parking_lane": true,
+      "down": [
+        93
+      ],
+      "up": [
+        93
+      ],
+      "docks": []
+    },
+    {
+      "id": 100,
+      "name": "Bay_4",
+      "centre": [
+        -3.8333,
+        -21.75
+      ],
+      "size": [
+        2.5556,
+        2.5
+      ],
+      "capacity": 1,
+      "parking_lane": true,
+      "down": [
+        92
+      ],
+      "up": [
+        92
+      ],
+      "docks": []
+    },
+    {
+      "id": 101,
+      "name": "Bay_5",
+      "centre": [
+        -3.8333,
+        -26.75
+      ],
+      "size": [
+        2.5556,
+        2.5
+      ],
+      "capacity": 1,
+      "parking_lane": true,
+      "down": [
+        92
+      ],
+      "up": [
+        92
+      ],
+      "docks": []
+    },
+    {
+      "id": 102,
+      "name": "Bay_6",
+      "centre": [
+        -1.2778,
+        -21.75
+      ],
+      "size": [
+        2.5556,
+        2.5
+      ],
+      "capacity": 1,
+      "parking_lane": true,
+      "down": [
+        91
+      ],
+      "up": [
+        91
+      ],
+      "docks": []
+    }
+  ],
+  "machines": [
+    {
+      "id": 0,
+      "type": "Mill",
+      "tile": 0,
+      "zones": [
+        72
+      ],
+      "pickup_zones": [
+        72
+      ],
+      "pickup_pos": [
+        -8.75,
+        17.437
+      ],
+      "dropoff_pos": [
+        -9.25,
+        17.437
+      ],
+      "in_belts": [
+        {
+          "input_pos": [
+            -9.25,
+            17.437
+          ],
+          "capacity": 3
+        }
+      ],
+      "pos3": [
+        -9.0,
+        0.5,
+        15.75
+      ],
+      "cell": [
+        12,
+        49
+      ],
+      "capabilities": [
+        "Mill"
+      ]
+    },
+    {
+      "id": 1,
+      "type": "Lathe",
+      "tile": 0,
+      "zones": [
+        74
+      ],
+      "pickup_zones": [
+        74
+      ],
+      "pickup_pos": [
+        -2.75,
+        17.437
+      ],
+      "dropoff_pos": [
+        -3.25,
+        17.437
+      ],
+      "in_belts": [
+        {
+          "input_pos": [
+            -3.25,
+            17.437
+          ],
+          "capacity": 3
+        }
+      ],
+      "pos3": [
+        -3.0,
+        0.5,
+        15.75
+      ],
+      "cell": [
+        26,
+        49
+      ],
+      "capabilities": [
+        "Lathe"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "Weld",
+      "tile": 0,
+      "zones": [
+        76
+      ],
+      "pickup_zones": [
+        76
+      ],
+      "pickup_pos": [
+        3.25,
+        17.437
+      ],
+      "dropoff_pos": [
+        2.75,
+        17.437
+      ],
+      "in_belts": [
+        {
+          "input_pos": [
+            2.75,
+            17.437
+          ],
+          "capacity": 3
+        }
+      ],
+      "pos3": [
+        3.0,
+        0.5,
+        15.75
+      ],
+      "cell": [
+        41,
+        49
+      ],
+      "capabilities": [
+        "Weld"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "Inspect",
+      "tile": 0,
+      "zones": [
+        78
+      ],
+      "pickup_zones": [
+        78
+      ],
+      "pickup_pos": [
+        9.25,
+        17.437
+      ],
+      "dropoff_pos": [
+        8.75,
+        17.437
+      ],
+      "in_belts": [
+        {
+          "input_pos": [
+            8.75,
+            17.437
+          ],
+          "capacity": 3
+        }
+      ],
+      "pos3": [
+        9.0,
+        0.5,
+        15.75
+      ],
+      "cell": [
+        55,
+        49
+      ],
+      "capabilities": [
+        "Inspect"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "Assemble",
+      "tile": 0,
+      "zones": [
+        21
+      ],
+      "pickup_zones": [
+        21
+      ],
+      "pickup_pos": [
+        -8.75,
+        6.937
+      ],
+      "dropoff_pos": [
+        -9.25,
+        6.937
+      ],
+      "in_belts": [
+        {
+          "input_pos": [
+            -9.25,
+            6.937
+          ],
+          "capacity": 3
+        }
+      ],
+      "pos3": [
+        -9.0,
+        0.5,
+        5.25
+      ],
+      "cell": [
+        12,
+        37
+      ],
+      "capabilities": [
+        "Assemble"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "Mill",
+      "tile": 0,
+      "zones": [
+        23
+      ],
+      "pickup_zones": [
+        23
+      ],
+      "pickup_pos": [
+        -2.75,
+        6.937
+      ],
+      "dropoff_pos": [
+        -3.25,
+        6.937
+      ],
+      "in_belts": [
+        {
+          "input_pos": [
+            -3.25,
+            6.937
+          ],
+          "capacity": 3
+        }
+      ],
+      "pos3": [
+        -3.0,
+        0.5,
+        5.25
+      ],
+      "cell": [
+        26,
+        37
+      ],
+      "capabilities": [
+        "Mill"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "Lathe",
+      "tile": 0,
+      "zones": [
+        25
+      ],
+      "pickup_zones": [
+        25
+      ],
+      "pickup_pos": [
+        3.25,
+        6.937
+      ],
+      "dropoff_pos": [
+        2.75,
+        6.937
+      ],
+      "in_belts": [
+        {
+          "input_pos": [
+            2.75,
+            6.937
+          ],
+          "capacity": 3
+        }
+      ],
+      "pos3": [
+        3.0,
+        0.5,
+        5.25
+      ],
+      "cell": [
+        41,
+        37
+      ],
+      "capabilities": [
+        "Lathe"
+      ]
+    },
+    {
+      "id": 7,
+      "type": "Weld",
+      "tile": 0,
+      "zones": [
+        27
+      ],
+      "pickup_zones": [
+        27
+      ],
+      "pickup_pos": [
+        9.25,
+        6.937
+      ],
+      "dropoff_pos": [
+        8.75,
+        6.937
+      ],
+      "in_belts": [
+        {
+          "input_pos": [
+            8.75,
+            6.937
+          ],
+          "capacity": 3
+        }
+      ],
+      "pos3": [
+        9.0,
+        0.5,
+        5.25
+      ],
+      "cell": [
+        55,
+        37
+      ],
+      "capabilities": [
+        "Weld"
+      ]
+    },
+    {
+      "id": 8,
+      "type": "Inspect",
+      "tile": 0,
+      "zones": [
+        28
+      ],
+      "pickup_zones": [
+        28
+      ],
+      "pickup_pos": [
+        -8.75,
+        -3.563
+      ],
+      "dropoff_pos": [
+        -9.25,
+        -3.563
+      ],
+      "in_belts": [
+        {
+          "input_pos": [
+            -9.25,
+            -3.563
+          ],
+          "capacity": 3
+        }
+      ],
+      "pos3": [
+        -9.0,
+        0.5,
+        -5.25
+      ],
+      "cell": [
+        12,
+        25
+      ],
+      "capabilities": [
+        "Inspect"
+      ]
+    },
+    {
+      "id": 9,
+      "type": "Assemble",
+      "tile": 0,
+      "zones": [
+        30
+      ],
+      "pickup_zones": [
+        30
+      ],
+      "pickup_pos": [
+        -2.75,
+        -3.563
+      ],
+      "dropoff_pos": [
+        -3.25,
+        -3.563
+      ],
+      "in_belts": [
+        {
+          "input_pos": [
+            -3.25,
+            -3.563
+          ],
+          "capacity": 3
+        }
+      ],
+      "pos3": [
+        -3.0,
+        0.5,
+        -5.25
+      ],
+      "cell": [
+        26,
+        25
+      ],
+      "capabilities": [
+        "Assemble"
+      ]
+    },
+    {
+      "id": 10,
+      "type": "Mill",
+      "tile": 0,
+      "zones": [
+        32
+      ],
+      "pickup_zones": [
+        32
+      ],
+      "pickup_pos": [
+        3.25,
+        -3.563
+      ],
+      "dropoff_pos": [
+        2.75,
+        -3.563
+      ],
+      "in_belts": [
+        {
+          "input_pos": [
+            2.75,
+            -3.563
+          ],
+          "capacity": 3
+        }
+      ],
+      "pos3": [
+        3.0,
+        0.5,
+        -5.25
+      ],
+      "cell": [
+        41,
+        25
+      ],
+      "capabilities": [
+        "Mill"
+      ]
+    },
+    {
+      "id": 11,
+      "type": "Lathe",
+      "tile": 0,
+      "zones": [
+        34
+      ],
+      "pickup_zones": [
+        34
+      ],
+      "pickup_pos": [
+        9.25,
+        -3.563
+      ],
+      "dropoff_pos": [
+        8.75,
+        -3.563
+      ],
+      "in_belts": [
+        {
+          "input_pos": [
+            8.75,
+            -3.563
+          ],
+          "capacity": 3
+        }
+      ],
+      "pos3": [
+        9.0,
+        0.5,
+        -5.25
+      ],
+      "cell": [
+        55,
+        25
+      ],
+      "capabilities": [
+        "Lathe"
+      ]
+    },
+    {
+      "id": 12,
+      "type": "Weld",
+      "tile": 0,
+      "zones": [
+        35
+      ],
+      "pickup_zones": [
+        35
+      ],
+      "pickup_pos": [
+        -8.75,
+        -14.063
+      ],
+      "dropoff_pos": [
+        -9.25,
+        -14.063
+      ],
+      "in_belts": [
+        {
+          "input_pos": [
+            -9.25,
+            -14.063
+          ],
+          "capacity": 3
+        }
+      ],
+      "pos3": [
+        -9.0,
+        0.5,
+        -15.75
+      ],
+      "cell": [
+        12,
+        13
+      ],
+      "capabilities": [
+        "Weld"
+      ]
+    },
+    {
+      "id": 13,
+      "type": "Inspect",
+      "tile": 0,
+      "zones": [
+        37
+      ],
+      "pickup_zones": [
+        37
+      ],
+      "pickup_pos": [
+        -2.75,
+        -14.063
+      ],
+      "dropoff_pos": [
+        -3.25,
+        -14.063
+      ],
+      "in_belts": [
+        {
+          "input_pos": [
+            -3.25,
+            -14.063
+          ],
+          "capacity": 3
+        }
+      ],
+      "pos3": [
+        -3.0,
+        0.5,
+        -15.75
+      ],
+      "cell": [
+        26,
+        13
+      ],
+      "capabilities": [
+        "Inspect"
+      ]
+    },
+    {
+      "id": 14,
+      "type": "Assemble",
+      "tile": 0,
+      "zones": [
+        39
+      ],
+      "pickup_zones": [
+        39
+      ],
+      "pickup_pos": [
+        3.25,
+        -14.063
+      ],
+      "dropoff_pos": [
+        2.75,
+        -14.063
+      ],
+      "in_belts": [
+        {
+          "input_pos": [
+            2.75,
+            -14.063
+          ],
+          "capacity": 3
+        }
+      ],
+      "pos3": [
+        3.0,
+        0.5,
+        -15.75
+      ],
+      "cell": [
+        41,
+        13
+      ],
+      "capabilities": [
+        "Assemble"
+      ]
+    }
+  ],
+  "tiles": [
+    {
+      "tile": 0,
+      "incoming_key": -1,
+      "outgoing_key": -2,
+      "incoming_zone": 42,
+      "outgoing_zone": 71,
+      "incoming_pos": [
+        -11.5,
+        20.0
+      ],
+      "outgoing_pos": [
+        11.5,
+        -20.5
+      ],
+      "incoming_pos3": [
+        -11.5,
+        0.01,
+        20.0
+      ],
+      "incoming_cell": [
+        6,
+        54
+      ]
+    }
+  ],
+  "agvs": [
+    {
+      "id": 0,
+      "tile": 0,
+      "park_pos": [
+        -8.9444,
+        -21.75
+      ],
+      "park_zone": 96,
+      "pos": [
+        -8.9444,
+        -21.75
+      ],
+      "yaw": 0.0,
+      "zone": 96
+    },
+    {
+      "id": 1,
+      "tile": 0,
+      "park_pos": [
+        -8.9444,
+        -26.75
+      ],
+      "park_zone": 97,
+      "pos": [
+        -8.9444,
+        -26.75
+      ],
+      "yaw": 0.0,
+      "zone": 97
+    },
+    {
+      "id": 2,
+      "tile": 0,
+      "park_pos": [
+        -6.3889,
+        -21.75
+      ],
+      "park_zone": 98,
+      "pos": [
+        -6.3889,
+        -21.75
+      ],
+      "yaw": 0.0,
+      "zone": 98
+    },
+    {
+      "id": 3,
+      "tile": 0,
+      "park_pos": [
+        -6.3889,
+        -26.75
+      ],
+      "park_zone": 99,
+      "pos": [
+        -6.3889,
+        -26.75
+      ],
+      "yaw": 0.0,
+      "zone": 99
+    },
+    {
+      "id": 4,
+      "tile": 0,
+      "park_pos": [
+        -3.8333,
+        -21.75
+      ],
+      "park_zone": 100,
+      "pos": [
+        -3.8333,
+        -21.75
+      ],
+      "yaw": 0.0,
+      "zone": 100
+    },
+    {
+      "id": 5,
+      "tile": 0,
+      "park_pos": [
+        -3.8333,
+        -26.75
+      ],
+      "park_zone": 101,
+      "pos": [
+        -3.8333,
+        -26.75
+      ],
+      "yaw": 0.0,
+      "zone": 101
+    },
+    {
+      "id": 6,
+      "tile": 0,
+      "park_pos": [
+        -1.2778,
+        -21.75
+      ],
+      "park_zone": 102,
+      "pos": [
+        -1.2778,
+        -21.75
+      ],
+      "yaw": 0.0,
+      "zone": 102
+    }
+  ]
+}

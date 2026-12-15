@@ -1,0 +1,5 @@
+<map id="Assets.Scripts.Demo.FactorySkin" name="Assets.Scripts.Demo.FactorySkin">
+<area shape="rect" id="Node000001" title="Dresses the spawned floor in EK Studio&#39;s LowPoly Factory art (demo visuals)." alt="" coords="5,81,240,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="61,5,184,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,47,125,82,120,79,121,51"/>
+</map>

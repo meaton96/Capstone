@@ -1,0 +1,25 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,308,95,336"/>
+<area shape="rect" id="Node000001" href="$classenv_1_1models_1_1actor__critic_1_1ActorCritic.html" title="Combined Actor&#45;Critic module using shared fusion features." alt="" coords="189,5,365,50"/>
+<area shape="poly" id="edge11_Node000000_Node000001" title=" " alt="" coords="50,292,57,242,72,180,99,116,118,86,141,60,163,45,190,36,186,40,165,50,144,64,122,89,103,118,77,181,62,243,56,293"/>
+<area shape="rect" id="Node000002" href="$classenv_1_1models_1_1actor__critic_1_1ActorHead.html" title="Actor network: one categorical distribution per action branch." alt="" coords="189,75,365,119"/>
+<area shape="poly" id="edge12_Node000000_Node000002" title=" " alt="" coords="54,293,65,256,82,212,107,167,141,130,163,115,190,106,186,110,165,120,144,134,111,170,87,214,70,257,60,294"/>
+<area shape="rect" id="Node000003" href="$classenv_1_1models_1_1actor__critic_1_1CriticHead.html" title="Critic network: estimates the state value V(s), with PopArt value normalization." alt="" coords="189,144,365,189"/>
+<area shape="poly" id="edge13_Node000000_Node000003" title=" " alt="" coords="63,293,94,245,116,220,141,199,190,178,187,182,144,203,120,224,99,248,68,296"/>
+<area shape="rect" id="Node000004" href="$classenv_1_1models_1_1actor__critic_1_1FusionHead.html" title="Fusion MLP: projects concatenated encoder features to a shared representation." alt="" coords="189,213,365,258"/>
+<area shape="poly" id="edge14_Node000000_Node000004" title=" " alt="" coords="84,298,142,268,190,253,186,257,144,273,88,302"/>
+<area shape="rect" id="Node000005" href="$classenv_1_1models_1_1encoder_1_1CNNSPPFEncoder.html" title="CNN backbone + SPPF head → global average pool → flat embedding." alt="" coords="143,282,411,310"/>
+<area shape="poly" id="edge15_Node000000_Node000005" title=" " alt="" coords="109,313,156,308,152,312,112,318"/>
+<area shape="rect" id="Node000006" href="$classenv_1_1models_1_1encoder_1_1MLPEncoder.html" title="Simple two&#45;layer MLP encoder for vector inputs." alt="" coords="160,334,394,362"/>
+<area shape="poly" id="edge16_Node000000_Node000006" title=" " alt="" coords="109,327,161,333,157,336,111,331"/>
+<area shape="rect" id="Node000007" href="$classenv_1_1models_1_1encoder_1_1MultiModalEncoder.html" title="Full encoder that processes all five observation modalities and concatenates the results into a 560&#45;D..." alt="" coords="183,385,371,430"/>
+<area shape="poly" id="edge17_Node000000_Node000007" title=" " alt="" coords="86,342,144,371,185,385,180,388,142,375,87,347"/>
+<area shape="rect" id="Node000008" href="$classenv_1_1models_1_1encoder_1_1SPPF.html" title="Spatial Pyramid Pooling – Fast (YOLOv5&#45;style)." alt="" coords="183,454,370,482"/>
+<area shape="poly" id="edge18_Node000000_Node000008" title=" " alt="" coords="65,347,98,397,119,420,144,440,185,458,180,460,141,445,116,424,94,400,65,353"/>
+<area shape="rect" id="Node000009" href="$classenv_1_1models_1_1encoder_1_1SetEncoder.html" title="Permutation&#45;invariant encoder for an entity table (machines or jobs)." alt="" coords="163,506,391,534"/>
+<area shape="poly" id="edge19_Node000000_Node000009" title=" " alt="" coords="59,348,72,384,89,422,113,460,144,491,167,505,162,506,141,495,109,463,85,425,67,386,58,354"/>
+<area shape="rect" id="Node000010" href="$classenv_1_1models_1_1network_1_1SchedulingNetwork.html" title="End&#45;to&#45;end DRL network for job&#45;shop scheduling." alt="" coords="163,557,391,602"/>
+<area shape="poly" id="edge20_Node000000_Node000010" title=" " alt="" coords="55,348,66,393,82,446,107,498,124,522,144,543,165,558,160,558,141,547,120,526,103,501,77,448,61,395,55,354"/>
+<area shape="rect" id="Node000011" href="$classenv_1_1models_1_1future__net_1_1FutureSchedulingNetwork.html" title="SchedulingNetwork whose fused features also encode obs[&quot;future_job_table&quot;] (rows, features)." alt="" coords="459,557,671,602"/>
+<area shape="poly" id="edge21_Node000010_Node000011" title=" " alt="" coords="407,577,461,580,456,580,407,582"/>
+</map>

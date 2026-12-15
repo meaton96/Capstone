@@ -1,0 +1,5 @@
+<map id="Assets.Scripts.Simulation.Channels.EpisodeConfigChannel" name="Assets.Scripts.Simulation.Channels.EpisodeConfigChannel">
+<area shape="rect" id="Node000001" title="Receives a full FJSSPConfig JSON blob from Python each episode reset. Python sends this via the match..." alt="" coords="5,81,236,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="69,5,172,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,47,123,81,118,79,119,51"/>
+</map>

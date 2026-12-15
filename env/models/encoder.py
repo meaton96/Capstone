@@ -1,5 +1,5 @@
 """
-@file encoders.py
+@file encoder.py
 @brief Multi-modal encoders for the DRL scheduling architecture.
 
 @details

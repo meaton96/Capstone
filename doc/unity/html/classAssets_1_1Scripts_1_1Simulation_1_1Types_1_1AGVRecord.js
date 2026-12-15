@@ -1,0 +1,26 @@
+var classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord =
+[
+    [ "AgvId", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#a49125d2db366bcd55938d90b5ba6b93b", null ],
+    [ "CensoredLifeIsResidual", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#a988c22590d66a660cdc4fb70a266b2ef", null ],
+    [ "CensoredOperatingAge", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#a23001e9b6830c3f22a44f301b25e240f", null ],
+    [ "FailureCount", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#a9d05b574423caafe749dc3e0a989ca9e", null ],
+    [ "MeanTripDuration", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#af60728d56f95faaf26853096cf14ce7c", null ],
+    [ "PathDepartureFromParking", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#a9fa97d705bf6927c240db5477a7d5ee1", null ],
+    [ "PathReturningToParking", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#aff584525a1561e1cd02e107deb62a7a2", null ],
+    [ "RerouteCount", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#ae9cefb6be9afbeed203882a5a6860dc9", null ],
+    [ "StallRecoveryCount", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#af9ea8c51f8b312aaa47b38850d9d4adf", null ],
+    [ "StallSnapCount", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#a00a37f5ff38559c45b5bbb2a63f25338", null ],
+    [ "StallSnapPenaltySeconds", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#a962d1ddb1406aa821e3d2335a2ea9921", null ],
+    [ "TimeBlockedByFailure", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#a9413df8b51a4db16ec1ddd16192ffa92", null ],
+    [ "TimeBroken", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#a1e8ccd76f83cdc3ecc7186028fe3e92e", null ],
+    [ "TimeIdle", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#aee1ef72358e2dc8952c85ddacfc0b75b", null ],
+    [ "TimeLoading", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#a1137c8f40a8b5bc4eef433241ba45245", null ],
+    [ "TimeTraveling", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#af039edc36b71ebe85765ba978ceafda1", null ],
+    [ "TimeUnloading", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#a74c912b3fca1d454c4b62469b1b70fa6", null ],
+    [ "TimeWaitingRoute", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#ada44287515b747c94f1c7921fb2d440c", null ],
+    [ "TotalPathLength", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#aaa2af01fcb679a00a728e1067d8ba8c5", null ],
+    [ "TotalTrips", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#aa725b0cd368e98ed59570818efafcfb2", null ],
+    [ "CongestionFraction", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#a3c097e1bb45f12b84eed9515b8e6c005", null ],
+    [ "ProductiveTime", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#a5d5df21fc7664ca77201999a86397717", null ],
+    [ "TotalAccountedTime", "classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1AGVRecord.html#a4cbf1a7dd97f95a7594b7a3485f20162", null ]
+];

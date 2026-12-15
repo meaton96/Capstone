@@ -1,0 +1,13 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,152,108,180"/>
+<area shape="rect" id="Node000001" href="$classenv_1_1channels_1_1channels_1_1DecisionViewChannel.html" title="Unity &#45;&gt; Python: the raw candidate view of each agent decision (JSON; Python rule mode,..." alt="" coords="156,5,384,50"/>
+<area shape="poly" id="edge25_Node000000_Node000001" title=" " alt="" coords="74,139,108,98,154,60,180,49,177,52,157,65,112,102,78,142"/>
+<area shape="rect" id="Node000002" href="$classenv_1_1channels_1_1channels_1_1EpisodeConfigChannel.html" title="Sends a full FJSSPConfig JSON blob to Unity before each episode reset." alt="" coords="158,75,382,119"/>
+<area shape="poly" id="edge26_Node000000_Node000002" title=" " alt="" coords="110,145,155,129,195,118,190,122,157,134,113,149"/>
+<area shape="rect" id="Node000003" href="$classenv_1_1channels_1_1channels_1_1EpisodeSeedChannel.html" title="Queues per&#45;episode instance seeds in Unity." alt="" coords="158,144,382,189"/>
+<area shape="poly" id="edge27_Node000000_Node000003" title=" " alt="" coords="123,164,160,165,155,168,125,169"/>
+<area shape="rect" id="Node000004" href="$classenv_1_1channels_1_1channels_1_1EpisodeTelemetryChannel.html" title="Receives per&#45;episode telemetry JSON from Unity at episode end." alt="" coords="158,213,382,258"/>
+<area shape="poly" id="edge28_Node000000_Node000004" title=" " alt="" coords="111,183,157,198,195,212,190,214,155,204,112,188"/>
+<area shape="rect" id="Node000005" href="$classenv_1_1channels_1_1channels_1_1TwinSyncChannel.html" title="Unity &#45;&gt; Python: twin state snapshots (des_state/1 JSON) at the re&#45;plan boundaries (2026&#45;11&#45;16,..." alt="" coords="169,283,370,327"/>
+<area shape="poly" id="edge29_Node000000_Node000005" title=" " alt="" coords="77,190,112,231,157,268,181,282,176,282,154,273,108,235,76,195"/>
+</map>

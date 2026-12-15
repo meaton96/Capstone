@@ -908,13 +908,19 @@ def main(argv=None):
         parser.error(f"--pdr / --py-rules: {exc}")
     py_mode = any(getattr(p, "action", None) is not None and getattr(p.action, "is_py_rule", False) for p in policies)
     if py_mode:
-        print("Python rules: " + ", ".join(p.name for p in policies if getattr(p.action, "is_py_rule", False)))
+        print("Python rules: " + ", ".join(p.name for p in policies
+                                           if getattr(getattr(p, "action", None), "is_py_rule", False)))
     if not policies:
         parser.error("Nothing to evaluate: pass --checkpoint and/or --pdr")
 
     slot_seconds, gamma_per_second = resolve_checkpoint_settings(args, policies)
     oracle, oracle_fixed = load_oracle(args.oracle) if args.oracle else (None, None)
-    best_fixed = args.best_fixed.strip().upper().replace("_", "-") if args.best_fixed else None
+    best_fixed = None
+    if args.best_fixed:     # "MDD_PTECT" -> "MDD-PTECT"; a Python rule keeps its lower-case "py:" policy prefix
+        bf = args.best_fixed.strip()
+        is_py = bf.lower().startswith("py:")
+        bf = (bf[3:] if is_py else bf).upper().replace("_", "-")
+        best_fixed = f"py:{bf}" if is_py else bf
 
     # Seed-major order, so an interrupted run still has every policy on the seeds it finished.
     schedule = [(p, seed) for seed in seeds for p in range(len(policies))]

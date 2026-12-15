@@ -1,0 +1,28 @@
+var classenv_1_1rollout__buffer_1_1RolloutBuffer =
+[
+    [ "__init__", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#a95dbd948bc1d00500ca5bbc35208f65a", null ],
+    [ "add", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#a453acc64be9f0f0d3892710395aaecd1", null ],
+    [ "apply_shared_baseline", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#a560aeedfa674a9cedfe99e697f94ed3f", null ],
+    [ "compute_gae", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#a0e24991421273f7da532ab0e4f4665d0", null ],
+    [ "get_batches", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#af342e9a3e1b62a6c0a960b05beaa4cc7", null ],
+    [ "reset", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#a3f088e328d37ab88ad6b2f36297d1701", null ],
+    [ "action_shape", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#af6f357ea7ef38dff3e87fce672deed2d", null ],
+    [ "actions", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#ad1f356bd913789073145c1af6971fb68", null ],
+    [ "advantages", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#a7945e28012a87fdbfc42f4bf843272fc", null ],
+    [ "bootstrap_values", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#ac17a7b1448d9f3592740f98b807d1758", null ],
+    [ "device", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#a5bd961e984cbf990b10c1ed95d780509", null ],
+    [ "dones", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#a08a44565b38632b68c839a6501ea1e69", null ],
+    [ "dts", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#aad59d5576ba424f7a4616195471e76e3", null ],
+    [ "gae_lambda", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#a0738c2525172d90e96824a5fedebe322", null ],
+    [ "gae_lambda_time_s", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#a461a5694cfff0b7a5543c7e804df1fdb", null ],
+    [ "gamma", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#a043f75dfa75400278e591825cbda0341", null ],
+    [ "gamma_per_second", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#af752101cab25b8dc32ce66f9510162f6", null ],
+    [ "log_probs", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#af89d878118bfa33ae20c58961bcc0525", null ],
+    [ "num_envs", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#af1d99690caa42a1a13df5757ea14b45f", null ],
+    [ "obs_buffers", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#a22725aff46850098ce25ad9126463943", null ],
+    [ "pos", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#a673e816385f5788a984c6f89942459bd", null ],
+    [ "returns", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#a8ff65c459e008a65d43b930beea09737", null ],
+    [ "rewards", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#a9b2cfdaa3035082a2807fad82778eca1", null ],
+    [ "rollout_length", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#ad25524e3215889ab449d47d6423bfc70", null ],
+    [ "values", "classenv_1_1rollout__buffer_1_1RolloutBuffer.html#aebe3bb408f019d94741f6d041c53f0b8", null ]
+];

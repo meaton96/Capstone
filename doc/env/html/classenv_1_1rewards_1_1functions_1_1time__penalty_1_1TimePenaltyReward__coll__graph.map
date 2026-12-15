@@ -1,0 +1,5 @@
+<map id="env.rewards.functions.time_penalty.TimePenaltyReward" name="env.rewards.functions.time_penalty.TimePenaltyReward">
+<area shape="rect" id="Node000001" title=" " alt="" coords="22,81,232,126"/>
+<area shape="rect" id="Node000002" href="$classenv_1_1rewards_1_1base_1_1RewardFunction.html" title="Base class for reward functions." alt="" coords="5,5,249,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,47,129,81,125,79,125,51"/>
+</map>

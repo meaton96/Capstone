@@ -1,0 +1,13 @@
+<map id="env.rewards.base.RewardFunction" name="env.rewards.base.RewardFunction">
+<area shape="rect" id="Node000001" title="Base class for reward functions." alt="" coords="5,152,249,180"/>
+<area shape="rect" id="Node000002" href="$classenv_1_1rewards_1_1functions_1_1flow__time_1_1FlowTimeReward.html" title=" " alt="" coords="315,5,510,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,141,220,100,296,60,329,49,324,52,298,65,223,105,162,145"/>
+<area shape="rect" id="Node000003" href="$classenv_1_1rewards_1_1functions_1_1tardiness_1_1TardinessReward.html" title=" " alt="" coords="297,75,529,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="201,146,320,118,316,122,203,151"/>
+<area shape="rect" id="Node000004" href="$classenv_1_1rewards_1_1functions_1_1time__penalty_1_1TimePenaltyReward.html" title=" " alt="" coords="308,144,518,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="264,164,310,165,305,167,265,169"/>
+<area shape="rect" id="Node000005" href="$classenv_1_1rewards_1_1functions_1_1weighted_1_1WeightedReward.html" title=" " alt="" coords="297,213,529,258"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="202,182,320,212,316,214,202,187"/>
+<area shape="rect" id="Node000006" href="$classenv_1_1rewards_1_1loader_1_1FunctionReward.html" title="Adapts a plain function fn(prev, curr, ctx, **params) to RewardFunction." alt="" coords="311,283,514,327"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="160,187,223,228,298,268,329,282,324,282,296,273,220,232,159,192"/>
+</map>

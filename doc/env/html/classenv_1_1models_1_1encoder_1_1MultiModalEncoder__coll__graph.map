@@ -1,0 +1,5 @@
+<map id="env.models.encoder.MultiModalEncoder" name="env.models.encoder.MultiModalEncoder">
+<area shape="rect" id="Node000001" title="Full encoder that processes all five observation modalities and concatenates the results into a 560&#45;D..." alt="" coords="5,81,194,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="55,5,144,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,47,102,81,97,79,98,51"/>
+</map>

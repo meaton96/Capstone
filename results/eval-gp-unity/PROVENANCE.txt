@@ -1,0 +1,5 @@
+== start 2026-11-17T17:24:57-05:00 W=20 groups=core
+git HEAD 120efabe95e60079aca0cdf31309055badccbc6a
+Simulation.dll 5166fff3f2eada7ac7885e548338c6e8 (pinned 5166fff3f2eada7ac7885e548338c6e8 2026-11-17T17:24:57-05:00)
+base-gp code snapshot 2026-11-16T13:33:16-05:00 git_head e31a7519 diff_sha e3b0c44298fc source env/ of the main checkout, minus results/, tests/, egg-info, __pycache__ 
+rules 6168abb081c8e94bb56c5ebcfdd77484; task.py 6e4ec828d86358a7ff4e95672b74f81e

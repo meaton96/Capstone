@@ -1,0 +1,5 @@
+<map id="Assets.Scripts.Simulation.Types.StochasticConfig" name="Assets.Scripts.Simulation.Types.StochasticConfig">
+<area shape="rect" id="Node000001" title="Optional stochastic disruption parameters attached to FJSSPConfig." alt="" coords="5,123,196,168"/>
+<area shape="rect" id="Node000002" href="$classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1FailureSchedule.html" title="Per&#45;machine failure schedule: an exogenous trace injected in place of the native samplers." alt="" coords="5,5,196,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,64,103,123,98,122,99,68"/>
+</map>

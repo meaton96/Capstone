@@ -1,0 +1,9 @@
+<map id="Assets.Scripts.Simulation.FactoryLayout.FactoryLayoutManager" name="Assets.Scripts.Simulation.FactoryLayout.FactoryLayoutManager">
+<area shape="rect" id="Node000001" title="Builds an aisle&#45;based factory floor with one&#45;way traffic lanes, physical wall colliders,..." alt="" coords="5,200,270,245"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="70,5,194,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,48,140,200,134,200,131,50"/>
+<area shape="rect" id="Node000003" href="$classAssets_1_1Scripts_1_1Simulation_1_1FactoryLayout_1_1FactoryLayoutManager.html" title="Builds an aisle&#45;based factory floor with one&#45;way traffic lanes, physical wall colliders,..." alt="" coords="153,82,418,127"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="170,38,248,81,243,83,170,44"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="248,136,167,202,164,197,243,137"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="434,97,444,105,436,112,419,115,418,109,434,107,439,105,433,102"/>
+</map>

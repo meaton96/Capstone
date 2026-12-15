@@ -1,0 +1,5 @@
+<map id="env.des_twin.branch.BranchError" name="env.des_twin.branch.BranchError">
+<area shape="rect" id="Node000001" title="A child raised (the message carries its traceback), died, or ran past the timeout." alt="" coords="5,81,209,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="53,5,161,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,47,109,81,105,79,105,51"/>
+</map>

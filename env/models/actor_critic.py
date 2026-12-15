@@ -1,5 +1,5 @@
 """
-@file heads.py
+@file actor_critic.py
 @brief Fusion head and Actor-Critic output heads.
 
 @details

@@ -1,0 +1,8 @@
+<map id="Assets.Scripts.Simulation.Types.StepResult" name="Assets.Scripts.Simulation.Types.StepResult">
+<area shape="rect" id="Node000001" title="Result returned by SimulationBridge.Step() after applying a dispatching rule." alt="" coords="5,241,196,285"/>
+<area shape="rect" id="Node000002" href="$classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1DecisionRequest.html" title="Snapshot of the simulation state presented to the agent when a scheduling decision is required." alt="" coords="5,123,196,168"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,182,103,241,98,239,99,185"/>
+<area shape="rect" id="Node000003" href="$classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1PtimeRuleParams.html" title="Parameters of the processing&#45;time&#45;weighted machine rules PECT and PTECT (2026&#45;10&#45;10,..." alt="" coords="5,5,196,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="101,63,103,123,98,122,100,68"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="210,18,222,28,214,36,197,40,195,35,212,32,217,28,211,23"/>
+</map>

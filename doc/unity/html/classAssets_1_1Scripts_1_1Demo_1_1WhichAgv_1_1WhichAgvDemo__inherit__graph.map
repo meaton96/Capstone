@@ -1,0 +1,5 @@
+<map id="Assets.Scripts.Demo.WhichAgv.WhichAgvDemo" name="Assets.Scripts.Demo.WhichAgv.WhichAgvDemo">
+<area shape="rect" id="Node000001" title="Live&#45;learning demo: PPO learns which of two AGVs to send for a job, on a small one&#45;way floor." alt="" coords="5,81,205,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="43,5,167,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,47,107,81,103,79,103,51"/>
+</map>

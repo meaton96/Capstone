@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Capstone: code documentation</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 46rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
+  h1 { font-size: 1.6rem; margin-bottom: 0.2rem; }
+  p.sub { color: #555; margin-top: 0; }
+  a.card { display: block; border: 1px solid #ccd; border-radius: 6px; padding: 1rem 1.2rem; margin: 1rem 0; text-decoration: none; color: inherit; }
+  a.card:hover { border-color: #3366cc; background: #f5f8ff; }
+  a.card strong { color: #3366cc; font-size: 1.1rem; }
+  code { background: #f2f2f2; padding: 0 0.25rem; border-radius: 3px; }
+</style>
+</head>
+<body>
+<h1>Capstone: code documentation</h1>
+<p class="sub">DRL and evolved dispatching rules for a dynamic flexible job shop with AGV transport. Generated with Doxygen.</p>
+
+<a class="card" href="env/html/index.html">
+  <strong>Python environment (<code>env/</code>)</strong><br>
+  Event-based twin, Unity bridge, PPO training and evaluation, rewards, scenario generators, Python dispatching rules.
+</a>
+
+<a class="card" href="unity/html/index.html">
+  <strong>Unity simulation (C#, <code>Capstone/Assets/Scripts/</code>)</strong><br>
+  The physical factory floor: machines, AGVs and traffic zones, the built-in dispatching rules, the ML-Agents agent.
+</a>
+
+<p>Regenerate both with <code>bash tools/make_docs.sh</code> (needs <code>doxygen</code> and <code>graphviz</code>).
+This page is hand-written; the two folders are generated.</p>
+</body>
+</html>

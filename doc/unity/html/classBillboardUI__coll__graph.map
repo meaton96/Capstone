@@ -1,0 +1,5 @@
+<map id="BillboardUI" name="BillboardUI">
+<area shape="rect" id="Node000001" title="Rotates this GameObject each frame to face the main camera." alt="" coords="20,81,114,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,129,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="69,47,70,81,64,80,65,51"/>
+</map>

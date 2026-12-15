@@ -1,0 +1,13 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,152,108,180"/>
+<area shape="rect" id="Node000001" href="$classAssets_1_1Scripts_1_1Simulation_1_1Channels_1_1DecisionViewChannel.html" title="Unity &#45;&gt; Python: the raw candidate view of each agent decision, as JSON (Python rule mode,..." alt="" coords="170,5,396,50"/>
+<area shape="poly" id="edge37_Node000000_Node000001" title=" " alt="" coords="74,138,108,98,130,77,154,60,181,49,177,52,157,65,133,82,112,102,78,141"/>
+<area shape="rect" id="Node000002" href="$classAssets_1_1Scripts_1_1Simulation_1_1Channels_1_1EpisodeConfigChannel.html" title="Receives a full FJSSPConfig JSON blob from Python each episode reset. Python sends this via the match..." alt="" coords="168,75,398,119"/>
+<area shape="poly" id="edge38_Node000000_Node000002" title=" " alt="" coords="109,145,155,129,197,118,193,122,156,134,112,149"/>
+<area shape="rect" id="Node000003" href="$classAssets_1_1Scripts_1_1Simulation_1_1Channels_1_1EpisodeSeedChannel.html" title="Receives per&#45;episode instance seeds from Python. Seeds queue up and each StartEpisode consumes one,..." alt="" coords="172,144,394,189"/>
+<area shape="poly" id="edge39_Node000000_Node000003" title=" " alt="" coords="122,164,174,165,169,168,124,169"/>
+<area shape="rect" id="Node000004" href="$classAssets_1_1Scripts_1_1Simulation_1_1Channels_1_1EpisodeTelemetryChannel.html" title="Collects per&#45;episode events (failures, repairs, arrivals, final result) and flushes them to Python as..." alt="" coords="156,213,410,258"/>
+<area shape="poly" id="edge40_Node000000_Node000004" title=" " alt="" coords="110,183,156,198,198,212,192,213,155,204,111,188"/>
+<area shape="rect" id="Node000005" href="$classAssets_1_1Scripts_1_1Simulation_1_1Channels_1_1TwinSyncChannel.html" title="Unity &#45;&gt; Python: twin state snapshots (des_state/1 JSON) at the re&#45;plan boundaries (2026&#45;11&#45;16,..." alt="" coords="184,283,382,327"/>
+<area shape="poly" id="edge41_Node000000_Node000005" title=" " alt="" coords="77,190,112,231,133,251,157,268,186,284,180,284,154,273,130,255,108,235,75,195"/>
+</map>

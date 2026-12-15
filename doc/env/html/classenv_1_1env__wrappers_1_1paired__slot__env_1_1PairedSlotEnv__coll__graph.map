@@ -1,0 +1,5 @@
+<map id="env.env_wrappers.paired_slot_env.PairedSlotEnv" name="env.env_wrappers.paired_slot_env.PairedSlotEnv">
+<area shape="rect" id="Node000001" title="SlotActionEnv over a TwinSchedulingEnv that also reports the same&#45;future paired advantage per slot." alt="" coords="5,98,190,143"/>
+<area shape="rect" id="Node000002" href="$classenv_1_1env__wrappers_1_1slot__env_1_1SlotActionEnv.html" title=" " alt="" coords="14,5,181,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,64,100,99,95,97,96,68"/>
+</map>

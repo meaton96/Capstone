@@ -1,0 +1,5 @@
+<map id="AGVFollowCamera" name="AGVFollowCamera">
+<area shape="rect" id="Node000001" title="Attaches the camera to AGVs within the AGVPool." alt="" coords="5,81,148,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="15,5,138,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,47,79,81,74,80,75,51"/>
+</map>

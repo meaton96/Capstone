@@ -1,0 +1,5 @@
+<map id="Assets.Scripts.Demo.Race.RaceDirector" name="Assets.Scripts.Demo.Race.RaceDirector">
+<area shape="rect" id="Node000001" title="One side of the side&#45;by&#45;side race demo (demo/race/race.py): this player&#39;s window, pace and panel." alt="" coords="5,81,201,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="41,5,165,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,47,105,81,101,79,101,51"/>
+</map>

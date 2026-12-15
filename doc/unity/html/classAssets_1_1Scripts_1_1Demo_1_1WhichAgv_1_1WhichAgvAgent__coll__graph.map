@@ -1,0 +1,5 @@
+<map id="Assets.Scripts.Demo.WhichAgv.WhichAgvAgent" name="Assets.Scripts.Demo.WhichAgv.WhichAgvAgent">
+<area shape="rect" id="Node000001" title="The &quot;Which AGV?&quot; decision as an ML&#45;Agents agent: one decision per episode (a contextual bandit)." alt="" coords="5,81,205,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="75,5,135,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,47,107,81,103,79,103,51"/>
+</map>

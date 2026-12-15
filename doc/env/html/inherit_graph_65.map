@@ -1,0 +1,5 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,14,94,42"/>
+<area shape="rect" id="Node000001" href="$classenv_1_1channels_1_1config__schema_1_1ConfigValidationError.html" title="A config or scenario outside the schema; errors lists every problem found." alt="" coords="142,5,362,50"/>
+<area shape="poly" id="edge31_Node000000_Node000001" title=" " alt="" coords="109,25,144,27,139,28,110,30"/>
+</map>

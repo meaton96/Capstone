@@ -1,0 +1,18 @@
+<map id="Assets.Scripts.Simulation.Jobs.BrandimartLoader" name="Assets.Scripts.Simulation.Jobs.BrandimartLoader">
+<area shape="rect" id="Node000001" title="Loads Brandimarte FJSP benchmark instances from JSON and produces FJSSPJobDefinition arrays and FJSSP..." alt="" coords="1007,269,1198,314"/>
+<area shape="rect" id="Node000002" href="$classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1FJSSPConfig.html" title="Configuration parameters for a Flexible Job Shop Scheduling Problem (FJSSP) instance." alt="" coords="722,269,912,314"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="928,289,1010,291,1004,292,928,294"/>
+<area shape="rect" id="Node000003" href="$classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1PtimeRuleParams.html" title="Parameters of the processing&#45;time&#45;weighted machine rules PECT and PTECT (2026&#45;10&#45;10,..." alt="" coords="409,54,599,99"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="589,103,600,109,659,148,714,191,796,269,791,268,710,195,656,152,598,114,589,109"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="476,37,487,30,504,28,520,30,530,36,536,44,534,55,530,52,530,46,527,39,518,35,504,33,489,35,479,41"/>
+<area shape="rect" id="Node000004" href="$classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1LayoutSpec.html" title="One of the named factory layouts A&#45;O (docs/LAYOUT_CONFIGURATION_SCOPE.md). Immutable,..." alt="" coords="409,194,599,239"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="615,240,724,269,719,269,614,246"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="477,176,487,170,504,168,520,170,530,176,536,184,534,195,530,192,530,186,527,179,518,175,504,173,489,175,479,181"/>
+<area shape="rect" id="Node000005" href="$classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1TilingSpec.html" title="Tiled floor (docs/features/TILED_LAYOUT_SCOPE.md): the floor is Tiles copies of one layout,..." alt="" coords="409,312,599,356"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="614,316,724,304,719,305,615,322"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="477,294,487,287,504,285,520,287,530,293,536,302,534,313,530,309,530,303,527,297,518,292,504,290,489,292,479,298"/>
+<area shape="rect" id="Node000006" href="$classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1StochasticConfig.html" title="Optional stochastic disruption parameters attached to FJSSPConfig." alt="" coords="409,381,599,426"/>
+<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="612,374,697,346,770,315,776,314,699,351,613,379"/>
+<area shape="rect" id="Node000007" href="$classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1FailureSchedule.html" title="Per&#45;machine failure schedule: an exogenous trace injected in place of the native samplers." alt="" coords="5,381,196,426"/>
+<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="212,401,411,402,406,405,212,406"/>
+</map>

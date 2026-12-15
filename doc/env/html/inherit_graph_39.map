@@ -1,0 +1,5 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$classenv_1_1env__wrappers_1_1twin__env_1_1TwinSchedulingEnv.html" title="One twin episode stream with UnitySchedulingEnv&#39;s step()/reset() contract." alt="" coords="5,5,185,50"/>
+<area shape="rect" id="Node000001" href="$classenv_1_1env__wrappers_1_1paired__slot__env_1_1__BranchTwin.html" title="A queued twin env for branch replays: no observations (they are not needed) and no auto&#45;restart at th..." alt="" coords="233,5,417,50"/>
+<area shape="poly" id="edge3_Node000000_Node000001" title=" " alt="" coords="200,25,235,27,230,28,200,30"/>
+</map>

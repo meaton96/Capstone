@@ -1,0 +1,5 @@
+<map id="Assets.Scripts.Simulation.Stochastic.StochasticEventManager" name="Assets.Scripts.Simulation.Stochastic.StochasticEventManager">
+<area shape="rect" id="Node000001" title="Singleton MonoBehaviour that owns the seeded random number generators (RNGs) for all stochastic disru..." alt="" coords="5,81,259,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="70,5,194,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,47,134,81,130,79,130,51"/>
+</map>

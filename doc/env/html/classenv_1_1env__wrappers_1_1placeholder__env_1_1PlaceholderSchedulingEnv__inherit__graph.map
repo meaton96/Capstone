@@ -1,0 +1,5 @@
+<map id="env.env_wrappers.placeholder_env.PlaceholderSchedulingEnv" name="env.env_wrappers.placeholder_env.PlaceholderSchedulingEnv">
+<area shape="rect" id="Node000001" title="Synthetic environment that mimics the Unity factory sim&#39;s interface." alt="" coords="5,81,232,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="77,5,160,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="120,47,121,81,116,79,117,51"/>
+</map>

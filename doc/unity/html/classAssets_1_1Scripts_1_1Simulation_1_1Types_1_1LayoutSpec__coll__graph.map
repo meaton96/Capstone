@@ -1,0 +1,6 @@
+<map id="Assets.Scripts.Simulation.Types.LayoutSpec" name="Assets.Scripts.Simulation.Types.LayoutSpec">
+<area shape="rect" id="Node000001" title="One of the named factory layouts A&#45;O (docs/LAYOUT_CONFIGURATION_SCOPE.md). Immutable,..." alt="" coords="5,148,196,193"/>
+<area shape="rect" id="Node000002" href="$classAssets_1_1Scripts_1_1Simulation_1_1Types_1_1LayoutSpec.html" title="One of the named factory layouts A&#45;O (docs/LAYOUT_CONFIGURATION_SCOPE.md). Immutable,..." alt="" coords="5,7,196,51"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,66,103,148,98,147,98,69"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="211,18,222,29,215,39,197,44,195,39,212,34,217,29,210,23"/>
+</map>

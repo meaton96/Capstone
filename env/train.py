@@ -1101,7 +1101,7 @@ if __name__ == "__main__":
     parser.add_argument("--warmup-dispatching-rule", type=str, default=None,
                         help="DispatchingRule name (e.g. SPT_SMPT) driving the --random-warmup "
                              "window; unset: compound uses the scenario's own rule (SRT_SRWT), randomized "
-                             "rotates SPT_SMPT / SPT_SRWT / SRT_SRWT / SRT_SMPT by seed % 4")
+                             "rotates SPT_SMPT / SPT_SRWT / SRT_SRWT / SRT_SMPT by seed %% 4")
     parser.add_argument("--agv-move-speed", type=float, default=None,
                         help="With --scenario-generator, overrides AGV travel speed (units/sim-"
                              "second; prefab default 3.5). Faster AGVs shrink physical transit "

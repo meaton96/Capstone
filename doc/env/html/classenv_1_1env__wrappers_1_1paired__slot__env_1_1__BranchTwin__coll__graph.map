@@ -1,0 +1,11 @@
+<map id="env.env_wrappers.paired_slot_env._BranchTwin" name="env.env_wrappers.paired_slot_env._BranchTwin">
+<area shape="rect" id="Node000001" title="A queued twin env for branch replays: no observations (they are not needed) and no auto&#45;restart at th..." alt="" coords="56,339,240,383"/>
+<area shape="rect" id="Node000002" href="$classenv_1_1env__wrappers_1_1twin__env_1_1TwinSchedulingEnv.html" title="One twin episode stream with UnitySchedulingEnv&#39;s step()/reset() contract." alt="" coords="59,245,238,289"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,303,151,339,146,337,147,307"/>
+<area shape="rect" id="Node000003" href="$classenv_1_1des__twin_1_1engine_1_1Twin.html" title=" " alt="" coords="5,91,193,118"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="109,131,144,244,139,245,106,136"/>
+<area shape="rect" id="Node000004" href="$classenv_1_1rewards_1_1metrics_1_1MetricsSnapshot.html" title="Read&#45;only named view over one reward&#45;metrics vector." alt="" coords="216,82,422,127"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="293,136,210,223,181,246,177,242,207,219,288,140"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="280,5,358,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="320,46,322,83,316,81,318,51"/>
+</map>
