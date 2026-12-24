@@ -32,6 +32,11 @@ namespace Assets.Scripts.Editor
         [MenuItem("Capstone/Demo/Build Race (Linux)")]
         public static void RaceLinux() => Build(BuildTarget.StandaloneLinux64, "../builds/demo/linux_race/Race.x86_64", RaceScene);
 
+        /// The talk's intro video (demo/cinematic/): the same scene; its CinematicDirector stays dormant unless the
+        /// player is launched with -cinematic. Its own folder, so the race build is left alone.
+        [MenuItem("Capstone/Demo/Build Cinematic (Linux)")]
+        public static void CinematicLinux() => Build(BuildTarget.StandaloneLinux64, "../builds/demo/linux_cinematic/Cinematic.x86_64", RaceScene);
+
         private static void Build(BuildTarget target, string outputPath, string scene = WhichAgvScene)
         {
             if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, target))

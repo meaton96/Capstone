@@ -241,6 +241,30 @@ namespace Assets.Scripts.UI
             HidePanel();
         }
 
+        /// @brief Spawns and starts a run with the menu's defaults, without showing the panel. Used by the talk's
+        /// intro video (Demo/Cinematic/CinematicDirector, players launched with -cinematic); call it after Start.
+        public void AutoStart(int jobs, int machinesPerType, int agvs, int seed)
+        {
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            SetInput(jobCountInput, jobs.ToString(inv));
+            SetInput(machinesPerTypeInput, machinesPerType.ToString(inv));
+            SetInput(agvCountInput, agvs.ToString(inv));
+            SetInput(seedInput, seed.ToString(inv));
+            // One plain floor whatever the scene's menu was last set to (it may hold a tiling test).
+            layoutChoice = LayoutChoice.D;
+            tiles = 1;
+            linkedTiles = false;
+            HidePanel();
+            OnSpawnClicked();
+            StartCoroutine(StartWhenReady());
+        }
+
+        private System.Collections.IEnumerator StartWhenReady()
+        {
+            while (FactoryOrchestrator.Instance != null && !FactoryOrchestrator.Instance.IsFactoryReady) yield return null;
+            OnStartClicked();
+        }
+
         private void RefreshButtonStates()
         {
             if (FactoryOrchestrator.Instance == null) return;

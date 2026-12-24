@@ -61,6 +61,14 @@ cd ~/whichagv
 ./run_demo.sh WhichAgv.app
 ```
 
+On this Linux workstation (the talk went to Zoom, 12-09):
+
+```bash
+cd ~/Documents/Github/monodisco-michaeleaton/monodisco/research/Capstone
+source .venv/bin/activate
+demo/whichagv/run_demo.sh builds/demo/linux/WhichAgv.x86_64
+```
+
 `run_demo.sh` starts `mlagents-learn` with `whichagv_ppo.yaml`, launches the app and trains from scratch
 (`--force`: every run starts untrained, at about 50/50). Close the app or press Ctrl-C to stop. Without a
 path, it waits for you to press Play in the Unity editor instead.

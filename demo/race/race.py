@@ -55,7 +55,9 @@ def run_side(a):
     sys.path.insert(0, str(code))
     import mlagents_envs.environment as me
 
-    extra = ["-kenneyvisuals", "-race", spec["label"], "-racesubtitle", spec["subtitle"], "-raceside", spec["side"],
+    # -screen-fullscreen 0: start windowed whatever the shared player prefs say (the Which-AGV app has the same
+    # company/product, so going fullscreen there made the next race open one window fullscreen)
+    extra = ["-screen-fullscreen", "0", "-kenneyvisuals", "-race", spec["label"], "-racesubtitle", spec["subtitle"], "-raceside", spec["side"],
              "-racecolor", spec["color"], "-racespeed", str(a.speed), "-racewindow", str(a.window_hours * 3600.0),
              "-racedir", str(a.race_dir)] + (["-raceplace", "off"] if a.no_place else [])
     orig_init = me.UnityEnvironment.__init__
@@ -124,7 +126,7 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=0,
                     help="test seed (0: a 1 h warm-up, identical on both floors, then the race starts mid-surge)")
     ap.add_argument("--cond", default="base", choices=["tight", "base", "loose"], help="due-date tightness (B2)")
-    ap.add_argument("--window-hours", type=float, default=1.5, help="how much of the shift to race")
+    ap.add_argument("--window-hours", type=float, default=1.0, help="how much of the shift to race")
     ap.add_argument("--speed", type=float, default=60.0, help="sim seconds per real second (max 100)")
     ap.add_argument("--code", default=str(DEFAULT_CODE), help="the experiments' env/ (evaluate.py)")
     ap.add_argument("--no-place", action="store_true", help="do not move the windows to the screen halves")

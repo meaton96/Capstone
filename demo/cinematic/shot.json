@@ -1,0 +1,25 @@
+{
+  "jobs": 60,
+  "machinesPerType": 3,
+  "agvs": 7,
+  "seed": 42,
+  "warmupSimSeconds": 600,
+  "speed": 4,
+  "fov": 50,
+  "fadeIn": 1.0,
+  "fadeOut": 1.0,
+  "easeFraction": 0.15,
+  "followAt": 20,
+  "followBlend": 4,
+  "followFor": 10,
+  "followOffset": [0, 4.5, -7.5],
+  "followDamping": 0.35,
+  "followTurnDamping": 1.2,
+  "keys": [
+    {"t": 0,  "pos": [-24, 22, -22], "look": [0, 0, -1]},
+    {"t": 6,  "pos": [-12, 16, -30], "look": [0, 0, -2]},
+    {"t": 12, "pos": [4, 9, -27],    "look": [0, 1, -8]},
+    {"t": 18, "pos": [15, 5.5, -17], "look": [0, 1, -6]},
+    {"t": 24, "pos": [18, 8, -4],    "look": [0, 1, 4]}
+  ]
+}
