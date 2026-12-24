@@ -1,17 +1,164 @@
---- Log Started: 9/28/2026 11:26:39 PM ---
-2026-09-28 23:26:40.264 [Agent] OnEpisodeBegin no-op — episode start is externally managed (CLI batch runner, or UI arm not yet pressed). Not a stall.
-2026-09-28 23:26:48.594 [SimulationMenu] Spawning factory with config: 100j_105m jobs=100 machines=105 agvs=49 stochastic=mf parkingMethod=lane layout=D preDispatchingMethod=fixed
-2026-09-28 23:26:48.595 [StochasticMgr] Initialized — seed=42 mode=[mf] WeibullK=1.5 λ_machine=2700 λ_agv=700 repairMu=4 repairSigma=0.5 arrivalLambda=0.005
-2026-09-28 23:26:48.599 [FactoryLayout] Distributed type layout (row x col):
+--- Log Started: 12/4/2026 1:35:39 PM ---
+2026-12-04 13:35:40.001 [Agent] VectorObservationSize 44454 -> 51624 (ObservationBuilder schema).
+2026-12-04 13:35:40.006 [Agent] Action branches [8] -> [3,2] (job head x machine head).
+2026-12-04 13:35:40.055 [RewardMetrics] Creating sensor for component -117622 on 'SchedulingAgent'.
+2026-12-04 13:35:40.056 [RewardMetrics] Creating sensor for component -117622 on 'SchedulingAgent'.
+2026-12-04 13:35:40.332 [Agent] OnEpisodeBegin no-op — episode start is externally managed (CLI batch runner, or UI arm not yet pressed). Not a stall.
+2026-12-04 13:36:07.083 [Error] [SimulationMenu] tiling: 15 machines cannot be split into 7 tiles evenly.
+2026-12-04 13:36:25.626 [SimulationMenu] Spawning factory with config: 60j_15m jobs=60 machines=15 agvs=7 stochastic=mf parkingMethod=lane layout=D preDispatchingMethod=fixed
+2026-12-04 13:36:25.626 [StochasticMgr] Initialized — seed=42 mode=[mf] WeibullK=1.5 λ_machine=2700 k_agv=1.5 λ_agv=8400 repairMu=4 repairSigma=0.5 arrivalLambda=0.005
+2026-12-04 13:36:25.631 [FactoryLayout] Distributed type layout (row x col):
   Row0: Mill, Lathe, Weld, Inspect
   Row1: Assemble, Mill, Lathe, Weld
   Row2: Inspect, Assemble, Mill, Lathe
-  Row3: Weld, Inspect, Assemble, Mill
+  Row3: Weld, Inspect, Assemble
   [OK] No two same-type machines share a row aisle.
 
-2026-09-28 23:26:48.672 [FactoryLayout] Distance matrix (105x105):
-       M0     M1     M2     M3     M4     M5     M6     M7     M8     M9     M10    M11    M12    M13    M14    M15    M16    M17    M18    M19    M20    M21    M22    M23    M24    M25    M26    M27    M28    M29    M30    M31    M32    M33    M34    M35    M36    M37    M38    M39    M40    M41    M42    M43    M44    M45    M46    M47    M48    M49    M50    M51    M52    M53    M54    M55    M56    M57    M58    M59    M60    M61    M62    M63    M64    M65    M66    M67    M68    M69    M70    M71    M72    M73    M74    M75    M76    M77    M78    M79    M80    M81    M82    M83    M84    M85    M86    M87    M88    M89    M90    M91    M92    M93    M94    M95    M96    M97    M98    M99    M100   M101   M102   M103   M104 
-2026-09-28 23:26:48.700 [FactoryLayout] Built aisle-based floor: 105 machines in 7 tiles of 15 (7 AGVs each).
-2026-09-28 23:26:48.708 [TrafficZones] Built zone graph: 530 zones in 7 linked tiles.
-2026-09-28 23:26:48.712 [TrafficZones] Graph check: strongly connected=True, misplaced docks=0, girth=20 (no deadlock below 10 AGVs under holdPrevious).
-2026-09-28 23:26:48.721 [AGVPool] Spawned fleet of 49 AGVs (single parking).
+2026-12-04 13:36:25.652 [FactoryLayout] Distance matrix (15x15):
+       M0     M1     M2     M3     M4     M5     M6     M7     M8     M9     M10    M11    M12    M13    M14  
+2026-12-04 13:36:25.662 [FactoryLayout] Built aisle-based floor: 15 machines.
+2026-12-04 13:36:25.668 [TrafficZones] Built zone graph: 74 zones.
+2026-12-04 13:36:25.670 [TrafficZones] Graph check: strongly connected=True, misplaced docks=0, zone centres inside another zone=0, girth=20 (no deadlock below 10 AGVs under holdPrevious). Seam-corridor tiles=0.
+2026-12-04 13:36:25.673 [AGVPool] Spawned fleet of 7 AGVs (single parking).
+2026-12-04 13:36:42.505 [Job Generator] Generating job definitions with config seed = 42
+2026-12-04 13:36:42.508 Generated Job 0: arrival=0.00, ops=6
+2026-12-04 13:36:42.508 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.508 Generated Job 32: arrival=0.00, ops=7
+2026-12-04 13:36:42.508 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.508 Generated Job 33: arrival=0.00, ops=6
+2026-12-04 13:36:42.509 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.509 Generated Job 34: arrival=0.00, ops=7
+2026-12-04 13:36:42.509 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.509 Generated Job 35: arrival=0.00, ops=4
+2026-12-04 13:36:42.509 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.510 Generated Job 36: arrival=0.00, ops=5
+2026-12-04 13:36:42.510 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.510 Generated Job 37: arrival=0.00, ops=7
+2026-12-04 13:36:42.510 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.510 Generated Job 38: arrival=0.00, ops=6
+2026-12-04 13:36:42.511 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.511 Generated Job 39: arrival=0.00, ops=4
+2026-12-04 13:36:42.511 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.511 Generated Job 40: arrival=0.00, ops=6
+2026-12-04 13:36:42.511 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.512 Generated Job 41: arrival=0.00, ops=4
+2026-12-04 13:36:42.512 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.512 Generated Job 42: arrival=0.00, ops=7
+2026-12-04 13:36:42.512 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.512 Generated Job 43: arrival=0.00, ops=5
+2026-12-04 13:36:42.513 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.513 Generated Job 31: arrival=0.00, ops=4
+2026-12-04 13:36:42.513 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.513 Generated Job 44: arrival=0.00, ops=7
+2026-12-04 13:36:42.513 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.514 Generated Job 46: arrival=0.00, ops=3
+2026-12-04 13:36:42.514 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.514 Generated Job 47: arrival=0.00, ops=3
+2026-12-04 13:36:42.514 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.514 Generated Job 48: arrival=0.00, ops=7
+2026-12-04 13:36:42.515 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.515 Generated Job 49: arrival=0.00, ops=3
+2026-12-04 13:36:42.515 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.515 Generated Job 50: arrival=0.00, ops=4
+2026-12-04 13:36:42.515 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.516 Generated Job 51: arrival=0.00, ops=4
+2026-12-04 13:36:42.516 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.516 Generated Job 52: arrival=0.00, ops=3
+2026-12-04 13:36:42.516 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.516 Generated Job 53: arrival=0.00, ops=4
+2026-12-04 13:36:42.517 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.517 Generated Job 54: arrival=0.00, ops=4
+2026-12-04 13:36:42.517 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.517 Generated Job 55: arrival=0.00, ops=5
+2026-12-04 13:36:42.517 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.518 Generated Job 56: arrival=0.00, ops=5
+2026-12-04 13:36:42.518 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.518 Generated Job 57: arrival=0.00, ops=4
+2026-12-04 13:36:42.518 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.518 Generated Job 45: arrival=0.00, ops=3
+2026-12-04 13:36:42.519 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.519 Generated Job 30: arrival=0.00, ops=7
+2026-12-04 13:36:42.519 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.519 Generated Job 29: arrival=0.00, ops=3
+2026-12-04 13:36:42.519 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.520 Generated Job 28: arrival=0.00, ops=3
+2026-12-04 13:36:42.520 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.520 Generated Job 1: arrival=0.00, ops=5
+2026-12-04 13:36:42.520 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.520 Generated Job 2: arrival=0.00, ops=3
+2026-12-04 13:36:42.521 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.521 Generated Job 3: arrival=0.00, ops=6
+2026-12-04 13:36:42.521 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.521 Generated Job 4: arrival=0.00, ops=7
+2026-12-04 13:36:42.521 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.522 Generated Job 5: arrival=0.00, ops=4
+2026-12-04 13:36:42.522 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.522 Generated Job 6: arrival=0.00, ops=7
+2026-12-04 13:36:42.522 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.522 Generated Job 7: arrival=0.00, ops=7
+2026-12-04 13:36:42.523 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.523 Generated Job 8: arrival=0.00, ops=5
+2026-12-04 13:36:42.523 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.523 Generated Job 9: arrival=0.00, ops=5
+2026-12-04 13:36:42.523 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.524 Generated Job 10: arrival=0.00, ops=6
+2026-12-04 13:36:42.524 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.524 Generated Job 11: arrival=0.00, ops=4
+2026-12-04 13:36:42.524 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.524 Generated Job 12: arrival=0.00, ops=6
+2026-12-04 13:36:42.524 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.525 Generated Job 13: arrival=0.00, ops=3
+2026-12-04 13:36:42.525 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.525 Generated Job 14: arrival=0.00, ops=6
+2026-12-04 13:36:42.525 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.525 Generated Job 15: arrival=0.00, ops=5
+2026-12-04 13:36:42.526 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.526 Generated Job 16: arrival=0.00, ops=7
+2026-12-04 13:36:42.526 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.526 Generated Job 17: arrival=0.00, ops=3
+2026-12-04 13:36:42.527 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.527 Generated Job 18: arrival=0.00, ops=7
+2026-12-04 13:36:42.527 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.527 Generated Job 19: arrival=0.00, ops=6
+2026-12-04 13:36:42.528 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.528 Generated Job 20: arrival=0.00, ops=6
+2026-12-04 13:36:42.528 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.528 Generated Job 21: arrival=0.00, ops=7
+2026-12-04 13:36:42.528 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.529 Generated Job 22: arrival=0.00, ops=5
+2026-12-04 13:36:42.529 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.529 Generated Job 23: arrival=0.00, ops=5
+2026-12-04 13:36:42.529 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.529 Generated Job 24: arrival=0.00, ops=7
+2026-12-04 13:36:42.530 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.530 Generated Job 25: arrival=0.00, ops=4
+2026-12-04 13:36:42.530 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.530 Generated Job 26: arrival=0.00, ops=4
+2026-12-04 13:36:42.530 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.531 Generated Job 27: arrival=0.00, ops=5
+2026-12-04 13:36:42.531 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.531 Generated Job 58: arrival=0.00, ops=3
+2026-12-04 13:36:42.531 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.531 Generated Job 59: arrival=0.00, ops=4
+2026-12-04 13:36:42.532 Assets.Scripts.Simulation.Jobs.FJSSPJobDefinition
+2026-12-04 13:36:42.539 [Orchestrator] config_hash=fcc8203e63902cb4 instance_hash=e7f6cdf845b38e2b
+2026-12-04 13:36:42.542 [StochasticMgr] Initialized — seed=42 mode=[mf] WeibullK=1.5 λ_machine=2700 k_agv=1.5 λ_agv=8400 repairMu=4 repairSigma=0.5 arrivalLambda=0.005
+2026-12-04 13:36:42.543 [Orchestrator] Routing trigger: onTransport
+2026-12-04 13:36:42.543 [Orchestrator] Episode started: 60 jobs, 15 machines, stochastic=True, seed=-1 (queue index -1)
+2026-12-04 13:36:42.545 [Orchestrator] Academy.AutomaticSteppingEnabled -> True (RLDecisionDrainMode=False).
+2026-12-04 13:37:07.635 [Orchestrator] Machine 8 FAILED. RepairTime=24.2s
+2026-12-04 13:37:07.635 [EpisodeTracker] Machine 8 failed. Episode total failures=1
+2026-12-04 13:37:07.636 [Failure] AGV 1 carrying job 50 redirected: machine 8 failed → machine 3.
+2026-12-04 13:37:07.636 [PhysicalMachine] Machine [8] failure
+2026-12-04 13:37:07.637 [PhysicalMachine] Machine [8] begin repair
+2026-12-04 13:37:13.663 [Orchestrator] Machine 8 repair complete — returning to OPERATIONAL.
+2026-12-04 13:37:13.663 Machine [8] repair complete
+2026-12-04 13:37:25.737 [Orchestrator] Machine 2 FAILED. RepairTime=41.1s
+2026-12-04 13:37:25.737 [EpisodeTracker] Machine 2 failed. Episode total failures=2
+2026-12-04 13:37:25.737 [Failure] Job 52 suspended on failed machine 2 (33.1s left, resumes after the repair).
+2026-12-04 13:37:25.738 [Failure] Queued job 51 re-routed from failed machine 2.
+2026-12-04 13:37:25.738 [PhysicalMachine] Machine [2] failure
+2026-12-04 13:37:25.738 [PhysicalMachine] Machine [2] begin repair
+2026-12-04 13:37:36.241 [Orchestrator] Machine 2 repair complete — returning to OPERATIONAL.
+2026-12-04 13:37:36.242 Machine [2] repair complete
+2026-12-04 13:37:36.242 [Failure] Job 52 resumes on machine 2 (33.1s left).
