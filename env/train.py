@@ -344,7 +344,7 @@ def check_action_layout(ckpt: dict, path) -> None:
 ## @brief CLI settings that decide what a checkpoint's policy was trained on, saved with it (audit m2, 2026-10-07):
 ##        evaluate.py takes slot_seconds from here and warns when its own flags differ from the rest.
 RUN_SETTING_KEYS = ("slot_seconds", "critic_lookahead", "policy_lookahead", "future_table", "future_horizon_s",
-                    "init_from", "critic_warmup_steps", "twin", "twin_transport", "scenario", "scenario_generator", "params",
+                    "future_encoder", "future_attn", "init_from", "critic_warmup_steps", "twin", "twin_transport", "scenario", "scenario_generator", "params",
                     "episode_duration_seconds", "random_warmup", "warmup_dispatching_rule", "agv_move_speed",
                     "agv_handshake_duration", "machine_flexibility", "secondary_time_multiplier", "reward_spec",
                     "uncertainty")
@@ -353,6 +353,22 @@ RUN_SETTING_KEYS = ("slot_seconds", "critic_lookahead", "policy_lookahead", "fut
 def future_rows(args) -> int:
     """@brief Rows of the future job table (obs "future_job_table", des_twin.future_table) the policy reads; 0 = none."""
     return int(getattr(args, "future_table", 0) or 0)
+
+
+def future_encoder_spec(args):
+    """@brief (kind, attn) of the future encoder: --future-encoder, and for an attention encoder the (width, heads,
+    layers, ff) of --future-attn (models.future_net.ATTN_DEFAULT when not given); attn is None for "pool"."""
+    from models.future_net import ATTN_DEFAULT
+    kind = getattr(args, "future_encoder", None) or "pool"
+    if kind == "pool":
+        if getattr(args, "future_attn", None):
+            raise ValueError("--future-attn is for an attention future encoder (--future-encoder attn / joint)")
+        return kind, None
+    spec = getattr(args, "future_attn", None)
+    attn = tuple(int(v) for v in spec.split(",")) if spec else ATTN_DEFAULT
+    if len(attn) != 4:
+        raise ValueError(f"--future-attn {spec!r}: give width,heads,layers,ff")
+    return kind, attn
 
 
 def lookahead_obs(args) -> bool:
@@ -552,13 +568,24 @@ def train(ppo_cfg: PPOConfig, args, device: str = "cpu"):
               "features; actor and critic both read them")
     if ac_cfg.critic_extra_dim:
         print(f"\nCritic-only look-ahead: {ac_cfg.critic_extra_dim} features (des_twin/lookahead.py); the actor never sees them")
-    from models.future_net import FutureSchedulingNetwork, reads_future_table
+    from models.future_net import FutureSchedulingNetwork, future_attn_of, future_encoder_of, reads_future_table
     if ckpt and reads_future_table(ckpt["model_state_dict"]) != bool(future_rows(args)):
         raise ValueError(f"the checkpoint {'reads' if future_rows(args) == 0 else 'does not read'} the future job "
                          f"table; {'pass' if future_rows(args) == 0 else 'drop'} --future-table to match it")
     if future_rows(args):
-        net = FutureSchedulingNetwork(encoder_cfg=encoder_cfg, fusion_cfg=FusionConfig(), ac_cfg=ac_cfg).to(device)
-        print(f"\nFuture job table: {future_rows(args)} rows, second set encoder ({net.future_out}-D) before the fusion "
+        kind, attn = future_encoder_spec(args)
+        for what, sd in (("--resume-from", ckpt["model_state_dict"] if ckpt else None),
+                         ("--init-from", load_checkpoint(args.init_from, "cpu")["model_state_dict"]
+                          if args.init_from and not args.resume_from else None)):
+            if sd is not None and (future_encoder_of(sd), future_attn_of(sd)) != (kind, attn):
+                raise ValueError(f"{what}: its future encoder is {future_encoder_of(sd)} {future_attn_of(sd) or ''}, "
+                                 f"this run asks for {kind} {attn or ''}; match --future-encoder / --future-attn to it")
+        net = FutureSchedulingNetwork(encoder_cfg=encoder_cfg, fusion_cfg=FusionConfig(), ac_cfg=ac_cfg,
+                                      future_encoder=kind, attn=attn).to(device)
+        desc = "second set encoder" if kind == "pool" else \
+            (f"{'joint live + future' if kind == 'joint' else 'future'} self-attention encoder "
+             f"(width {attn[0]}, {attn[1]} heads, {attn[2]} layers, ff {attn[3]})")
+        print(f"\nFuture job table: {future_rows(args)} rows, {desc} ({net.future_out}-D) before the fusion "
               "head; actor and critic both read it")
     else:
         net = SchedulingNetwork(
@@ -1161,6 +1188,13 @@ if __name__ == "__main__":
                              "encoder before the fusion head (models/future_net.py; rq2-oracle-bc-future). 0 = off")
     parser.add_argument("--future-horizon-s", type=float, default=7200.0,
                         help="Horizon of --future-table, simulated seconds")
+    parser.add_argument("--future-encoder", choices=("pool", "attn", "joint"), default="pool",
+                        help="Encoder of --future-table (models/future_net.py): pool = set encoder (row MLP, mean + max); "
+                             "attn = self-attention over the future rows; joint = self-attention over the live job "
+                             "rows and the future rows together (rq2-oracle-bc-attn, 2026-12-10)")
+    parser.add_argument("--future-attn", type=str, default=None, metavar="W,H,L,FF",
+                        help="Size of an attention --future-encoder: width, heads, layers, feed-forward width "
+                             "(default models.future_net.ATTN_DEFAULT = 64,4,2,128)")
     parser.add_argument("--init-from", type=str, default=None,
                         help="Start from this checkpoint's network weights (e.g. a behaviour-cloned policy, "
                              "results/rq2-oracle-bc-future/bc4k/bc_future128_s0.pt); optimizer and step start fresh. "

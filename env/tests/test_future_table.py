@@ -227,3 +227,85 @@ def test_evaluate_runs_a_future_table_checkpoint(tmp_path):
     train.save_checkpoint(bc, net, torch.optim.Adam(net.parameters()), 0, train.PPOConfig(), "tardiness", (15, 64),
                           settings={"future_rows": 128, "future_horizon": 7200.0})
     assert CheckpointPolicy(bc).future_table == (128, 7200.0)
+
+
+# --- attention future encoders (rq2-oracle-bc-attn, 2026-12-10) -------------------------------------------------------
+
+def _attn_obs(b=4, nf=12, nl=7, rows=32):
+    torch.manual_seed(1)
+    obs = make_dummy_obs(b)
+    table = torch.zeros(b, rows, FUTURE_JOB_FEATURES)
+    table[:, :nf, 0] = 1.0
+    table[:, :nf, 1:] = torch.rand(b, nf, FUTURE_JOB_FEATURES - 1)
+    obs["future_job_table"] = table
+    jt = torch.zeros(b, 64, obs["job_table"].shape[-1])
+    jt[:, :nl, 0] = 1.0
+    jt[:, :nl, 1:] = torch.rand(b, nl, jt.shape[-1] - 1)
+    obs["job_table"] = jt
+    return obs
+
+
+@pytest.mark.parametrize("kind", ["attn", "joint"])
+def test_attention_future_encoders(kind):
+    from models.future_net import future_attn_of, future_encoder_of
+    torch.manual_seed(0)
+    net = FutureSchedulingNetwork(future_encoder=kind, attn=(32, 4, 2, 64))
+    obs = _attn_obs()
+    probs = [d.probs for d in net.distributions(obs)]
+    actions, logp, _ = net.act(obs)
+    logp2, _, _ = net.evaluate(obs, actions)
+    assert torch.allclose(logp, logp2, atol=1e-6)                     # rollout and update compute the same numbers
+    sd = net.state_dict()
+    assert future_encoder_of(sd) == kind and future_attn_of(sd) == (32, 4, 2, 64)
+    again = network_for(sd)
+    again.load_state_dict(sd)
+    assert all(torch.equal(a, b.probs) for a, b in zip(probs, again.distributions(obs)))
+
+    def same(other):
+        return all(torch.allclose(a, b.probs, atol=1e-5) for a, b in zip(probs, net.distributions(other)))
+    t = obs["future_job_table"].clone()
+    t[:, :12] = t[:, torch.randperm(12)]
+    assert same(dict(obs, future_job_table=t))                          # row order does not matter
+    assert same(dict(obs, future_job_table=torch.roll(obs["future_job_table"], 9, dims=1)))   # nor where the padding is
+    assert not same(dict(obs, future_job_table=torch.rand_like(t) * (t[..., :1] > 0)))        # the rows do
+    empty = dict(obs, future_job_table=torch.zeros_like(t))
+    assert all(torch.isfinite(d.probs).all() for d in net.distributions(empty))
+    # only the joint encoder reads the live job table a second time
+    jt = obs["job_table"].clone()
+    jt[:, :7, 1:] = torch.rand(4, 7, jt.shape[-1] - 1)
+    fe_a = net._future_embedding(obs)
+    fe_b = net._future_embedding(dict(obs, job_table=jt))
+    assert torch.allclose(fe_a, fe_b) == (kind == "attn")
+
+
+def test_pool_encoder_is_unchanged_by_name():
+    from models.future_net import future_attn_of, future_encoder_of
+    sd = FutureSchedulingNetwork().state_dict()
+    assert future_encoder_of(sd) == "pool" and future_attn_of(sd) is None
+    assert future_encoder_of(SchedulingNetwork().state_dict()) is None
+    assert any(k.startswith("future_encoder.row_mlp.") for k in sd)    # the 10-15 keys: old checkpoints still load
+    with pytest.raises(ValueError):
+        FutureSchedulingNetwork(future_encoder="lstm")
+
+
+def test_train_and_evaluate_a_joint_future_encoder(tmp_path):
+    from tests.test_learning_stack_fixes import _fixture_floor
+    from models.future_net import future_attn_of, future_encoder_of
+    from evaluate import CheckpointPolicy
+    floor = _fixture_floor(tmp_path)
+    out, a = _train(tmp_path, floor, "j", "--future-table", "16", "--future-encoder", "joint", "--future-attn",
+                    "32,4,1,64", "--total-timesteps", "16")
+    assert "joint live + future self-attention encoder" in out
+    sd = a["model_state_dict"]
+    assert future_encoder_of(sd) == "joint" and future_attn_of(sd) == (32, 4, 1, 64)
+    assert a["run_settings"]["future_encoder"] == "joint" and a["run_settings"]["future_attn"] == "32,4,1,64"
+    # warm start into the same encoder works; into another encoder is refused
+    _train(tmp_path, floor, "j2", "--future-table", "16", "--future-encoder", "joint", "--future-attn", "32,4,1,64",
+           "--total-timesteps", "8", "--init-from", str(tmp_path / "j" / "checkpoint.pt"))
+    with pytest.raises(AssertionError, match="future encoder is joint"):
+        _train(tmp_path, floor, "j3", "--future-table", "16", "--total-timesteps", "8",
+               "--init-from", str(tmp_path / "j" / "checkpoint.pt"))
+    pol = CheckpointPolicy(tmp_path / "j" / "checkpoint.pt")
+    assert pol.future_table == (16, 7200.0)
+    obs = {k: v[0].numpy() for k, v in _attn_obs(1, rows=16).items()}
+    assert len(pol(obs)) == 2
